@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useCallback } from "react";
+import { useEffect, useRef } from "react";
 
 interface Particle {
   x: number;
@@ -18,110 +18,96 @@ const COLORS = ["#3B82F6", "#06B6D4", "#22C55E", "#A855F7", "#EAB308", "#EC4899"
 
 export default function PixelParticles() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const particlesRef = useRef<Particle[]>([]);
-  const rafRef = useRef<number>(0);
-  const lastSpawnRef = useRef<number>(0);
-
-  const spawnParticle = useCallback(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-
-    const particle: Particle = {
-      x: Math.random() * canvas.width,
-      y: canvas.height + 10,
-      size: Math.random() < 0.6 ? 4 : 8,
-      speedX: (Math.random() - 0.5) * 0.5,
-      speedY: -(Math.random() * 0.8 + 0.3),
-      color: COLORS[Math.floor(Math.random() * COLORS.length)],
-      opacity: Math.random() * 0.5 + 0.3,
-      life: 0,
-      maxLife: Math.random() * 200 + 150,
-    };
-
-    particlesRef.current.push(particle);
-
-    // Limit particle count
-    if (particlesRef.current.length > 30) {
-      particlesRef.current.shift();
-    }
-  }, []);
-
-  const animate = useCallback(
-    (timestamp: number) => {
-      const canvas = canvasRef.current;
-      if (!canvas) return;
-
-      const ctx = canvas.getContext("2d");
-      if (!ctx) return;
-
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      // Spawn particles at intervals
-      if (timestamp - lastSpawnRef.current > 300) {
-        spawnParticle();
-        lastSpawnRef.current = timestamp;
-      }
-
-      // Update and draw particles
-      particlesRef.current = particlesRef.current.filter((p) => {
-        p.life++;
-        p.x += p.speedX;
-        p.y += p.speedY;
-
-        const lifeRatio = p.life / p.maxLife;
-        const currentOpacity = p.opacity * (1 - lifeRatio);
-
-        if (currentOpacity <= 0 || p.y < -20) return false;
-
-        // Draw pixel square
-        ctx.fillStyle = p.color;
-        ctx.globalAlpha = currentOpacity;
-        ctx.fillRect(
-          Math.round(p.x / p.size) * p.size,
-          Math.round(p.y / p.size) * p.size,
-          p.size,
-          p.size
-        );
-
-        return true;
-      });
-
-      ctx.globalAlpha = 1;
-      rafRef.current = requestAnimationFrame(animate);
-    },
-    [spawnParticle]
-  );
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-
-    // Check reduced motion preference
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    if (prefersReducedMotion) return;
+    const media = window.matchMedia("(min-width: 1024px) and (prefers-reduced-motion: no-preference)");
+    let context: CanvasRenderingContext2D | null = null;
+    const particles: Particle[] = [];
+    let frame = 0;
+    let idle: number | undefined;
+    let fallback: ReturnType<typeof setTimeout> | undefined;
+    let previous = 0;
+    let lastSpawn = 0;
 
     const resize = () => {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
     };
-
-    resize();
-    window.addEventListener("resize", resize, { passive: true });
-    rafRef.current = requestAnimationFrame(animate);
-
-    return () => {
-      window.removeEventListener("resize", resize);
-      cancelAnimationFrame(rafRef.current);
+    const animate = (timestamp: number) => {
+      frame = requestAnimationFrame(animate);
+      if (timestamp - previous < 1000 / 30 || !context) return;
+      const step = previous ? Math.min((timestamp - previous) / (1000 / 60), 4) : 1;
+      previous = timestamp;
+      context.clearRect(0, 0, canvas.width, canvas.height);
+      if (timestamp - lastSpawn > 300 && particles.length < 30) {
+        particles.push({
+          x: Math.random() * canvas.width, y: canvas.height + 10,
+          size: Math.random() < 0.6 ? 4 : 8,
+          speedX: (Math.random() - 0.5) * 0.5,
+          speedY: -(Math.random() * 0.8 + 0.3),
+          color: COLORS[Math.floor(Math.random() * COLORS.length)],
+          opacity: Math.random() * 0.5 + 0.3,
+          life: 0, maxLife: Math.random() * 200 + 150,
+        });
+        lastSpawn = timestamp;
+      }
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.life += step;
+        p.x += p.speedX * step;
+        p.y += p.speedY * step;
+        if (p.life >= p.maxLife || p.y < -20) {
+          particles.splice(i, 1);
+          continue;
+        }
+        context.fillStyle = p.color;
+        context.globalAlpha = p.opacity * (1 - p.life / p.maxLife);
+        context.fillRect(Math.round(p.x / p.size) * p.size, Math.round(p.y / p.size) * p.size, p.size, p.size);
+      }
+      context.globalAlpha = 1;
     };
-  }, [animate]);
+    const stop = () => {
+      cancelAnimationFrame(frame);
+      if (idle !== undefined) window.cancelIdleCallback(idle);
+      clearTimeout(fallback);
+      window.removeEventListener("resize", resize);
+      previous = 0;
+    };
+    const update = () => {
+      stop();
+      if (!media.matches || document.hidden) {
+        context?.clearRect(0, 0, canvas.width, canvas.height);
+        return;
+      }
+      const start = () => {
+        context = canvas.getContext("2d");
+        if (!context) return;
+        resize();
+        window.addEventListener("resize", resize, { passive: true });
+        frame = requestAnimationFrame(animate);
+      };
+      if ("requestIdleCallback" in window) {
+        idle = window.requestIdleCallback(start, { timeout: 2000 });
+      } else {
+        fallback = setTimeout(start, 500);
+      }
+    };
+    update();
+    media.addEventListener("change", update);
+    document.addEventListener("visibilitychange", update);
+    return () => {
+      stop();
+      media.removeEventListener("change", update);
+      document.removeEventListener("visibilitychange", update);
+    };
+  }, []);
 
   return (
     <canvas
       ref={canvasRef}
-      className="fixed inset-0 pointer-events-none z-0 opacity-40 dark:opacity-60"
+      className="hidden lg:motion-safe:block fixed inset-0 pointer-events-none z-0 opacity-40 dark:opacity-60"
       aria-hidden="true"
     />
   );

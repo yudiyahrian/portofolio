@@ -1,7 +1,3 @@
-"use client";
-
-import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 interface PixelProgressBarProps {
@@ -19,11 +15,8 @@ export default function PixelProgressBar({
   showLabel = true,
   className = "",
 }: PixelProgressBarProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-20px" });
-
   return (
-    <div ref={ref} className={cn("space-y-1", className)}>
+    <div className={cn("space-y-1", className)}>
       {label && showLabel && (
         <div className="flex justify-between items-center">
           <span className="font-mono text-sm text-dark-700 dark:text-slate-300">{label}</span>
@@ -33,12 +26,9 @@ export default function PixelProgressBar({
         </div>
       )}
       <div className="pixel-progress">
-        <motion.div
+        <div
           className="pixel-progress-fill"
-          style={{ color, width: isInView ? `${value}%` : "0%" }}
-          initial={{ width: "0%" }}
-          animate={{ width: isInView ? `${value}%` : "0%" }}
-          transition={{ duration: 1.2, ease: "easeOut", delay: 0.1 }}
+          style={{ color, width: `${value}%` }}
         />
         {/* Pixel grid overlay */}
         <div

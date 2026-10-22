@@ -31,7 +31,7 @@ export default function FeaturedProjects() {
                   alt={project.title}
                   fill
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  sizes="(max-width: 639px) calc(100vw - 90px), (max-width: 767px) calc(100vw - 106px), (max-width: 1023px) calc(50vw - 94px), (max-width: 1151px) calc(33.333vw - 95.333px), 289px"
                 />
                 {/* Category badge */}
                 <div
@@ -68,13 +68,13 @@ export default function FeaturedProjects() {
                   {project.tech.slice(0, 4).map((tech) => (
                     <span
                       key={tech}
-                      className="px-2 py-0.5 text-xs font-mono bg-dark-100 dark:bg-dark-700 border border-dark-200 dark:border-dark-600 text-slate-600 dark:text-slate-400"
+                      className="px-2 py-0.5 text-xs font-mono bg-dark-100 dark:bg-dark-700 border border-dark-200 dark:border-dark-600 text-slate-600 dark:text-slate-300"
                     >
                       {tech}
                     </span>
                   ))}
                   {project.tech.length > 4 && (
-                    <span className="px-2 py-0.5 text-xs font-mono text-slate-500">
+                    <span className="px-2 py-0.5 text-xs font-mono text-slate-500 dark:text-slate-400">
                       +{project.tech.length - 4}
                     </span>
                   )}
@@ -84,7 +84,7 @@ export default function FeaturedProjects() {
                 <div className="flex items-center gap-3 pt-3 border-t border-dark-200 dark:border-dark-700">
                   <Link
                     href={`/projects/${project.slug}`}
-                    className="font-pixel text-[9px] text-pixel-blue hover:underline flex items-center gap-1"
+                    className="font-pixel text-[9px] text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1"
                   >
                     CASE STUDY
                     <ArrowRight size={9} />

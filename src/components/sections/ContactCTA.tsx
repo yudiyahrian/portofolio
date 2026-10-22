@@ -37,14 +37,14 @@ export default function ContactCTA() {
           <div className="relative z-10">
             <div className="flex items-center justify-center gap-2 mb-4">
               <div className="w-2 h-2 bg-pixel-blue animate-pixel-blink" />
-              <span className="font-pixel text-[9px] text-pixel-blue">
+              <span className="font-pixel text-[9px] text-blue-600 dark:text-blue-400">
                 // LET&apos;S BUILD TOGETHER
               </span>
             </div>
             <h2 className="font-pixel text-2xl sm:text-3xl text-dark-900 dark:text-white leading-relaxed mb-4">
               HAVE A PROJECT
               <br />
-              <span className="text-pixel-blue">IN MIND?</span>
+              <span className="text-blue-600 dark:text-blue-400">IN MIND?</span>
             </h2>
             <p className="text-slate-600 dark:text-slate-400 text-lg max-w-lg mx-auto mb-8 leading-relaxed">
               I&apos;m open to freelance work, full-time roles, and interesting

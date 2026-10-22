@@ -4,11 +4,9 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
-import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Moon, Sun, Download, Terminal } from "lucide-react";
 import { TbBrandGithub, TbBrandTwitter, TbBrandLinkedin } from "react-icons/tb";
 import { siteConfig } from "@/data/site";
-import { cn } from "@/lib/utils";
 
 export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
@@ -20,6 +18,7 @@ export default function Navigation() {
   useEffect(() => {
     setMounted(true);
     const onScroll = () => setScrolled(window.scrollY > 20);
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -33,12 +32,12 @@ export default function Navigation() {
   return (
     <>
       <header
-        className={cn(
+        className={[
           "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
           scrolled
             ? "bg-white/95 dark:bg-dark-900/95 backdrop-blur-sm border-b-3 border-dark-700 dark:border-dark-600"
             : "bg-transparent"
-        )}
+        ].join(" ")}
         role="banner"
       >
         <nav
@@ -65,22 +64,21 @@ export default function Navigation() {
                 <Link
                   key={item.href}
                   href={item.href}
+                  prefetch={false}
                   role="menuitem"
-                  className={cn(
+                  className={[
                     "flex items-center gap-1.5 font-pixel text-[9px] px-3 py-2 transition-all duration-100 relative group",
                     isActive
                       ? "text-pixel-blue"
                       : "text-dark-600 dark:text-slate-400 hover:text-dark-900 dark:hover:text-white"
-                  )}
+                  ].join(" ")}
                   aria-current={isActive ? "page" : undefined}
                 >
                   <Icon size={12} aria-hidden="true" />
                   <span className="relative z-10">{item.label}</span>
                   {isActive && (
-                    <motion.div
-                      layoutId="nav-active"
+                    <div
                       className="absolute bottom-0 left-0 right-0 h-0.5 bg-pixel-blue"
-                      transition={{ type: "spring", bounce: 0.2, duration: 0.3 }}
                     />
                   )}
                   <span className="absolute inset-0 border-2 border-transparent group-hover:border-dark-200 dark:group-hover:border-dark-700 transition-colors duration-100" />
@@ -105,6 +103,7 @@ export default function Navigation() {
               ))}
             </div>
 
+            <div className="w-8 h-8 shrink-0">
             {mounted && (
               <button
                 onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
@@ -114,6 +113,7 @@ export default function Navigation() {
                 {theme === "dark" ? <Sun size={15} /> : <Moon size={15} />}
               </button>
             )}
+            </div>
 
             <a href="/resume" className="hidden sm:flex pixel-btn-primary items-center gap-1.5 text-[8px]">
               <Download size={10} />
@@ -134,19 +134,15 @@ export default function Navigation() {
       </header>
 
       {/* Mobile slide-out */}
-      <AnimatePresence>
-        {isOpen && (
+      {isOpen && (
           <>
-            <motion.div
-              initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+            <div
               className="fixed inset-0 bg-black/70 backdrop-blur-sm z-40 lg:hidden"
               onClick={() => setIsOpen(false)} aria-hidden="true"
             />
-            <motion.div
+            <div
               id="mobile-menu"
-              initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }}
-              transition={{ type: "tween", duration: 0.25 }}
-              className="fixed top-0 right-0 bottom-0 w-80 max-w-full bg-dark-900 border-l-3 border-dark-600 z-50 lg:hidden flex flex-col"
+              className="mobile-menu-enter fixed top-0 right-0 bottom-0 w-80 max-w-full bg-dark-900 border-l-3 border-dark-600 z-50 lg:hidden flex flex-col"
               role="dialog" aria-label="Mobile navigation"
             >
               <div className="flex items-center justify-between p-4 border-b-3 border-dark-700">
@@ -167,30 +163,25 @@ export default function Navigation() {
 
               <nav className="flex-1 overflow-y-auto p-4">
                 <div className="space-y-1">
-                  {siteConfig.nav.map((item, i) => {
+                  {siteConfig.nav.map((item) => {
                     const isActive = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href));
                     const Icon = item.icon; // LucideIcon component
                     return (
-                      <motion.div
-                        key={item.href}
-                        initial={{ opacity: 0, x: 20 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: i * 0.05 }}
-                      >
+                      <div key={item.href}>
                         <Link
                           href={item.href}
-                          className={cn(
+                          className={[
                             "flex items-center gap-3 px-4 py-3 border-2 font-pixel text-[10px] transition-all duration-100",
                             isActive
                               ? "bg-pixel-blue/20 border-pixel-blue text-pixel-blue"
                               : "border-dark-700 text-slate-400 hover:border-dark-500 hover:text-white hover:bg-dark-800"
-                          )}
+                          ].join(" ")}
                         >
                           <Icon size={14} aria-hidden="true" />
                           {item.label}
                           {isActive && <span className="ml-auto text-pixel-blue animate-pixel-blink">◀</span>}
                         </Link>
-                      </motion.div>
+                      </div>
                     );
                   })}
                 </div>
@@ -216,10 +207,9 @@ export default function Navigation() {
                   © {new Date().getFullYear()} YUDIYA AHRIAN
                 </div>
               </div>
-            </motion.div>
+            </div>
           </>
         )}
-      </AnimatePresence>
     </>
   );
 }

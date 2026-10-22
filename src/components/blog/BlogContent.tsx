@@ -1,33 +1,23 @@
-"use client";
+import { PrismLight as SyntaxHighlighter } from "react-syntax-highlighter";
+import vscDarkPlus from "react-syntax-highlighter/dist/esm/styles/prism/vsc-dark-plus";
+import CopyButton from "./CopyButton";
 
-import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
-import { vscDarkPlus } from "react-syntax-highlighter/dist/esm/styles/prism";
-import { useState } from "react";
-import { Check, Copy } from "lucide-react";
+import dart from "react-syntax-highlighter/dist/esm/languages/prism/dart";
+import php from "react-syntax-highlighter/dist/esm/languages/prism/php";
+import typescript from "react-syntax-highlighter/dist/esm/languages/prism/typescript";
+import bash from "react-syntax-highlighter/dist/esm/languages/prism/bash";
+import javascript from "react-syntax-highlighter/dist/esm/languages/prism/javascript";
+
+SyntaxHighlighter.registerLanguage("dart", dart);
+SyntaxHighlighter.registerLanguage("php", php);
+SyntaxHighlighter.registerLanguage("typescript", typescript);
+SyntaxHighlighter.registerLanguage("bash", bash);
+SyntaxHighlighter.registerLanguage("javascript", javascript);
 
 interface BlogContentProps {
   content: string;
 }
 
-function CopyButton({ code }: { code: string }) {
-  const [copied, setCopied] = useState(false);
-
-  const handleCopy = async () => {
-    await navigator.clipboard.writeText(code);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
-
-  return (
-    <button
-      onClick={handleCopy}
-      className="absolute top-3 right-3 p-1.5 border border-dark-500 text-slate-400 hover:text-white hover:border-pixel-blue transition-all"
-      aria-label={copied ? "Copied!" : "Copy code"}
-    >
-      {copied ? <Check size={12} className="text-pixel-green" /> : <Copy size={12} />}
-    </button>
-  );
-}
 
 export default function BlogContent({ content }: BlogContentProps) {
   // Parse the markdown-like content

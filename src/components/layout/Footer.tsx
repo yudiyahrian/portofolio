@@ -75,7 +75,7 @@ export default function Footer() {
               >
                 {siteConfig.email}
               </a>
-              <p className="text-slate-500 text-sm">{siteConfig.location}</p>
+              <p className="text-slate-400 text-sm">{siteConfig.location}</p>
               <div className="flex gap-3 pt-2">
                 <a
                   href={siteConfig.social.github}
@@ -102,10 +102,10 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="mt-8 pt-6 border-t border-dark-700 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="font-pixel text-[7px] text-slate-600 text-center sm:text-left">
+          <p className="font-pixel text-[7px] text-slate-400 text-center sm:text-left">
             © {currentYear} MUHAMAD YUDIYA AHRIAN. ALL RIGHTS RESERVED.
           </p>
-          <div className="font-pixel text-[7px] text-slate-700">
+          <div className="font-pixel text-[7px] text-slate-400">
             INSERT COIN TO CONTINUE
           </div>
         </div>

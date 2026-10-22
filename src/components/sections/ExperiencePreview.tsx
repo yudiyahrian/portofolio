@@ -46,8 +46,8 @@ export default function ExperiencePreview() {
                         <h3 className="font-pixel text-sm text-dark-900 dark:text-white mb-1">
                           {exp.role}
                         </h3>
-                        <div className="flex items-center gap-3 text-sm text-slate-500">
-                          <span className="text-pixel-blue font-medium">{exp.company}</span>
+                        <div className="flex items-center gap-3 text-sm text-slate-500 dark:text-slate-400">
+                          <span className="text-blue-600 dark:text-blue-400 font-medium">{exp.company}</span>
                           <span className="flex items-center gap-1">
                             <MapPin size={11} />
                             {exp.location}
@@ -55,7 +55,7 @@ export default function ExperiencePreview() {
                         </div>
                       </div>
                       <div className="text-right">
-                        <div className="font-pixel text-[8px] text-slate-500 mb-1">
+                        <div className="font-pixel text-[8px] text-slate-500 dark:text-slate-400 mb-1">
                           {exp.period}
                         </div>
                         {exp.current && (
@@ -75,7 +75,7 @@ export default function ExperiencePreview() {
                     <ul className="space-y-1 mb-3">
                       {exp.achievements.slice(0, 2).map((achievement, ai) => (
                         <li key={ai} className="flex items-start gap-2 text-sm text-slate-600 dark:text-slate-400">
-                          <span className="text-pixel-blue mt-1 text-xs">▶</span>
+                          <span className="text-blue-600 dark:text-blue-400 mt-1 text-xs">▶</span>
                           {achievement}
                         </li>
                       ))}
@@ -86,7 +86,7 @@ export default function ExperiencePreview() {
                       {exp.tech.slice(0, 5).map((tech) => (
                         <span
                           key={tech}
-                          className="px-2 py-0.5 text-xs font-mono border border-dark-300 dark:border-dark-600 text-slate-500"
+                          className="px-2 py-0.5 text-xs font-mono border border-dark-300 dark:border-dark-600 text-slate-500 dark:text-slate-400"
                         >
                           {tech}
                         </span>

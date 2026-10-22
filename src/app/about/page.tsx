@@ -155,6 +155,7 @@ export default function AboutPage() {
                     src="/my.jpeg"
                     alt="Yudiya Ahrian — Profile photo"
                     fill
+                    sizes="(max-width: 640px) 288px, 320px"
                     className="object-cover"
                     priority
                   />

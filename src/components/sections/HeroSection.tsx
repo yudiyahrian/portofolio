@@ -1,6 +1,3 @@
-"use client";
-
-import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowRight, Download, Star, Code2, Zap } from "lucide-react";
 import { TbBrandGithub } from "react-icons/tb";
@@ -8,21 +5,6 @@ import Typewriter from "@/components/ui/Typewriter";
 import { siteConfig } from "@/data/site";
 
 export default function HeroSection() {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-    },
-  };
-
   return (
     <section
       className="relative min-h-screen flex items-center pt-20 pb-16 overflow-hidden"
@@ -47,39 +29,29 @@ export default function HeroSection() {
       />
 
       <div className="section-container relative z-10">
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-          transition={{ staggerChildren: 0.15, delayChildren: 0.2 }}
-          className="max-w-4xl"
-        >
+        <div className="max-w-4xl">
           {/* Status badge */}
-          <motion.div
-            variants={itemVariants}
-            transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
-            className="mb-6"
-          >
+          <div className="mb-6">
             <div className="inline-flex items-center gap-2 border-2 border-pixel-green bg-green-950/30 px-3 py-1.5">
               <div className="w-2 h-2 bg-pixel-green animate-pixel-blink" />
               <span className="font-pixel text-[8px] text-pixel-green">
                 AVAILABLE FOR HIRE
               </span>
             </div>
-          </motion.div>
+          </div>
 
           {/* Name */}
-          <motion.div variants={itemVariants}>
+          <div>
             <h1 className="font-pixel text-3xl sm:text-4xl lg:text-5xl text-dark-900 dark:text-white leading-relaxed mb-2">
               YUDIYA
             </h1>
             <h1 className="font-pixel text-3xl sm:text-4xl lg:text-5xl leading-relaxed mb-6">
-              <span className="text-pixel-blue">AHRIAN</span>
+              <span className="text-blue-600 dark:text-blue-400">AHRIAN</span>
             </h1>
-          </motion.div>
+          </div>
 
           {/* Typewriter role */}
-          <motion.div variants={itemVariants} className="mb-6">
+          <div className="mb-6">
             <div className="flex items-center gap-3">
               <div className="w-1 h-8 bg-pixel-blue" aria-hidden="true" />
               <span className="font-pixel text-sm sm:text-base text-dark-600 dark:text-slate-400">
@@ -91,27 +63,21 @@ export default function HeroSection() {
                 />
               </span>
             </div>
-          </motion.div>
+          </div>
 
           {/* Description */}
-          <motion.p
-            variants={itemVariants}
-            className="text-slate-600 dark:text-slate-400 text-lg leading-relaxed max-w-2xl mb-8"
-          >
+          <p className="text-slate-600 dark:text-slate-400 text-lg leading-relaxed max-w-2xl mb-8">
             Full-Stack Developer with 2+ years of professional experience
             building cross-platform mobile and web applications. Specialized in{" "}
             <span className="text-pixel-cyan font-medium">Flutter</span> with
             expertise in{" "}
-            <span className="text-pixel-blue font-medium">Next.js</span>,{" "}
+            <span className="text-blue-600 dark:text-blue-400 font-medium">Next.js</span>,{" "}
             <span className="text-pixel-red font-medium">Laravel</span>, and{" "}
             <span className="text-pixel-yellow font-medium">Firebase</span>.
-          </motion.p>
+          </p>
 
           {/* Stats row */}
-          <motion.div
-            variants={itemVariants}
-            className="flex flex-wrap gap-6 mb-8"
-          >
+          <div className="flex flex-wrap gap-6 mb-8">
             {[
               {
                 icon: Code2,
@@ -129,21 +95,22 @@ export default function HeroSection() {
               <div key={label} className="flex items-center gap-2">
                 <Icon
                   size={14}
-                  className="text-pixel-blue"
+                  className="text-blue-600 dark:text-blue-400"
                   aria-hidden="true"
                 />
                 <span className="font-pixel text-sm text-dark-900 dark:text-white">
                   {value}
                 </span>
-                <span className="text-slate-500 text-sm">{label}</span>
+                <span className="text-slate-500 dark:text-slate-400 text-sm">{label}</span>
               </div>
             ))}
-          </motion.div>
+          </div>
 
           {/* CTA Buttons */}
-          <motion.div variants={itemVariants} className="flex flex-wrap gap-4">
+          <div className="flex flex-wrap gap-4">
             <Link
               href="/projects"
+              prefetch={false}
               className="pixel-btn-primary flex items-center gap-2"
             >
               VIEW PROJECTS
@@ -151,6 +118,7 @@ export default function HeroSection() {
             </Link>
             <Link
               href="/contact"
+              prefetch={false}
               className="pixel-btn-secondary flex items-center gap-2"
             >
               CONTACT ME
@@ -162,11 +130,11 @@ export default function HeroSection() {
               <Download size={12} />
               RESUME
             </a>
-          </motion.div>
+          </div>
 
           {/* Tech stack strip */}
-          <motion.div variants={itemVariants} className="mt-12">
-            <p className="font-pixel text-[8px] text-slate-500 mb-3">
+          <div className="mt-12">
+            <p className="font-pixel text-[8px] text-slate-500 dark:text-slate-400 mb-3">
               TECH STACK
             </p>
             <div className="flex flex-wrap gap-2">
@@ -190,19 +158,15 @@ export default function HeroSection() {
                 </span>
               ))}
             </div>
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
 
         {/* Decorative retro pixel art element */}
         <div
           className="absolute right-0 top-1/2 -translate-y-1/2 hidden"
           aria-hidden="true"
         >
-          <motion.div
-            animate={{ y: [0, -12, 0] }}
-            transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-            className="relative w-64 h-64"
-          >
+          <div className="relative w-64 h-64 animate-pixel-float">
             <div className="w-48 h-48 border-3 border-dark-600 dark:border-dark-500 bg-dark-800/50 relative overflow-hidden">
               <div className="absolute inset-0 bg-pixel-grid opacity-30" />
               <div className="absolute inset-0 flex items-center justify-center">
@@ -228,22 +192,21 @@ export default function HeroSection() {
                 FULLSTACK
               </span>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
 
       {/* Scroll indicator */}
-      <motion.div
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
-        animate={{ y: [0, 8, 0] }}
-        transition={{ duration: 1.5, repeat: Infinity }}
+      <div
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-pixel-float"
+
         aria-hidden="true"
       >
-        <span className="font-pixel text-[7px] text-slate-500">SCROLL</span>
+        <span className="font-pixel text-[7px] text-slate-500 dark:text-slate-400">SCROLL</span>
         <div className="w-4 h-6 border-2 border-slate-600 flex items-start justify-center pt-1">
           <div className="w-1 h-2 bg-pixel-blue" />
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }

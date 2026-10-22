@@ -62,7 +62,7 @@ export default function SkillsPreview() {
                     {cat.label}
                   </h3>
                   <div className="flex items-center gap-2">
-                    <span className="text-xs text-slate-500">{count} skills</span>
+                    <span className="text-xs text-slate-500 dark:text-slate-400">{count} skills</span>
                     <span className="font-pixel text-[7px]" style={{ color: cat.color }}>
                       ~{avgLevel}%
                     </span>
