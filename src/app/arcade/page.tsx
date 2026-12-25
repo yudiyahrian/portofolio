@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { arcadeGames, plushies, snacks } from "@/data/arcade";
 import CoinCount from "@/components/arcade/CoinCount";
+import MachineLink from "@/components/arcade/MachineLink";
 import PrizeShelf from "@/components/arcade/PrizeShelf";
+import SoundButton from "@/components/arcade/SoundButton";
 
 export const metadata: Metadata = {
   title: "Arcade",
@@ -19,7 +20,8 @@ export default function ArcadePage() {
         <div className="hidden lg:block absolute inset-x-0 bottom-0 h-36 arcade-carpet" aria-hidden="true" />
 
         <div className="relative max-w-6xl mx-auto lg:px-8 pt-4 lg:pb-8">
-          <div className="flex justify-end px-4 lg:px-0">
+          <div className="flex justify-end gap-6 px-4 lg:px-0">
+            <SoundButton />
             <CoinCount />
           </div>
           <h1 className="arcade-sign font-pixel text-4xl sm:text-6xl text-center mt-4 lg:mt-0">ARCADE</h1>
@@ -31,7 +33,7 @@ export default function ArcadePage() {
             {arcadeGames.map((game, i) => (
               <li key={game.slug} className="relative pb-6 pt-6 lg:p-0">
                 <div className="lg:hidden absolute inset-x-0 bottom-0 h-20 arcade-carpet" aria-hidden="true" />
-                <Link
+                <MachineLink
                   href={`/arcade/${game.slug}`}
                   className="group relative grid grid-cols-[144px_1fr] gap-x-5 px-4 lg:px-2 lg:grid-cols-1 lg:justify-items-center lg:text-center lg:h-full lg:grid-rows-[1fr_auto_auto]"
                 >
@@ -59,7 +61,7 @@ export default function ArcadePage() {
                     />
                   </div>
                   <span className="order-3 hidden lg:inline-block mt-5 pixel-btn-primary">PLAY</span>
-                </Link>
+                </MachineLink>
               </li>
             ))}
           </ul>

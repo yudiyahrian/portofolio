@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { Snack } from "@/data/arcade";
+import { playCoins, playSound } from "@/lib/arcade/sound";
 import { addCoins, collect, spendCoin, useArcadeSave } from "@/lib/arcade/store";
 import { cn } from "@/lib/utils";
 import Cabinet from "@/components/arcade/Cabinet";
@@ -11,11 +12,15 @@ import Sprite from "@/components/arcade/Sprite";
 type Phase = "ready" | "turning" | "stuck" | "falling" | "tray";
 
 const KEYS = ["A", "B", "C", "CLR", "1", "2", "3", "4"];
+const NOTES = [0, 2, 4, -5, 7, 9, 12, 14]; // every key has its own note, in semitones
 const STUCK_CHANCE = 0.3;
 
-/** Plays an animation and waits for it. People who ask for less motion skip straight to the end. */
+/** People who ask for less motion skip straight to the end of every animation. */
+const wantsCalm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/** Plays an animation and waits for it. */
 async function animate(element: Element | null | undefined, frames: Keyframe[], options: KeyframeAnimationOptions) {
-  if (!element || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!element || wantsCalm()) return;
   await element.animate(frames, options).finished.catch(() => {});
 }
 
@@ -43,6 +48,7 @@ export default function VendingMachine({ snacks }: VendingMachineProps) {
 
   async function fall(snack: Snack, from: string) {
     setPhase("falling");
+    if (!wantsCalm()) playSound("fall");
     const sprite = spriteOf(snack);
     if (sprite && glass.current) {
       const distance = glass.current.getBoundingClientRect().bottom - sprite.getBoundingClientRect().top;
@@ -53,6 +59,7 @@ export default function VendingMachine({ snacks }: VendingMachineProps) {
       );
     }
     setPhase("tray");
+    playSound("land");
     setMessage(`Take your ${snack.name}`);
   }
 
@@ -64,7 +71,8 @@ export default function VendingMachine({ snacks }: VendingMachineProps) {
     setPhase("turning");
     setMessage(`${snack.code} ${snack.name}`);
     // On a small phone the tray can be off screen
-    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const calm = wantsCalm();
+    if (!calm) playSound("turn");
     tray.current?.scrollIntoView({ block: "nearest", behavior: calm ? "auto" : "smooth" });
     await animate(
       spriteOf(snack),
@@ -74,6 +82,7 @@ export default function VendingMachine({ snacks }: VendingMachineProps) {
     if (Math.random() < STUCK_CHANCE) {
       bumpsLeft.current = 1 + Math.floor(Math.random() * 3);
       setPhase("stuck");
+      playSound("stuck");
       setMessage("It's stuck! Bump the machine");
     } else {
       await fall(snack, "translateY(6px) scale(1.12)");
@@ -84,9 +93,11 @@ export default function VendingMachine({ snacks }: VendingMachineProps) {
     if (phase !== "ready" || paid) return;
     if (!spendCoin()) {
       addCoins(3);
+      playCoins(3);
       setMessage("Someone left 3 coins in the coin return!");
       return;
     }
+    playSound("coin");
     const chosen = snacks.find((snack) => snack.code === code);
     if (chosen) {
       vend(chosen);
@@ -110,21 +121,26 @@ export default function VendingMachine({ snacks }: VendingMachineProps) {
 
   function press(key: string) {
     if (phase !== "ready") return;
+    if (/\d/.test(key) && !code) {
+      playSound("no");
+      setMessage("Pick a letter first");
+      return;
+    }
+    playSound("key", { pitch: 2 ** (NOTES[KEYS.indexOf(key)] / 12) });
     if (key === "CLR") {
       setCode("");
       setMessage(paid ? "Pick a snack" : "Insert a coin");
     } else if (/[A-C]/.test(key)) {
       setCode(key);
       setMessage("Now a number from 1 to 4");
-    } else if (/^[A-C]/.test(code)) {
+    } else {
       const snack = snacks.find((s) => s.code === code[0] + key);
       if (snack) choose(snack);
-    } else {
-      setMessage("Pick a letter first");
     }
   }
 
   function bump() {
+    playSound("bump");
     animate(
       cabinet.current,
       [0, -6, 5, -3, 2, 0].map((x) => ({ transform: `translateX(${x}px)` })),
@@ -145,7 +161,9 @@ export default function VendingMachine({ snacks }: VendingMachineProps) {
 
   function take() {
     if (phase !== "tray" || !item) return;
-    setMessage(collect("snacks", item.id) ? "New on your shelf!" : "Insert a coin");
+    const isNew = collect("snacks", item.id);
+    playSound(isNew ? "prize" : "take");
+    setMessage(isNew ? "New on your shelf!" : "Insert a coin");
     setCard(item);
     setItem(null);
     setCode("");
@@ -220,7 +238,10 @@ export default function VendingMachine({ snacks }: VendingMachineProps) {
                   <li key={snack.id}>
                     <button
                       type="button"
-                      onClick={() => choose(snack)}
+                      onClick={() => {
+                        if (phase === "ready") playSound("blip");
+                        choose(snack);
+                      }}
                       aria-label={`${snack.code}, ${snack.name}`}
                       className={cn(
                         "relative w-full pt-2 cursor-pointer touch-manipulation hover:bg-white/10",

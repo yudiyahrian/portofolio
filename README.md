@@ -7,7 +7,7 @@ Built with Next.js 16, TypeScript, Tailwind CSS, and Framer Motion.
 ## ✨ Features
 
 - 🎮 **Retro 8-bit design** — pixel borders, animations, CRT overlay, floating particles
-- 🕹️ **Arcade** — a fighting game, Ultimate Tic-Tac-Toe, a claw machine and a vending machine, at `/arcade`
+- 🕹️ **Arcade** — a fighting game, Ultimate Tic-Tac-Toe, a claw machine and a vending machine, at `/arcade`. The 8-bit sounds are off until you turn them on
 - 📱 **Fully responsive** — mobile-first design, hamburger menu with slide-out nav
 - 🌙 **Dark/Light mode** — system preference detection with manual toggle
 - ⚡ **Performance** — Server Components by default, static generation, optimized images
@@ -78,7 +78,7 @@ src/
 │   ├── site.ts
 │   └── skills.ts
 ├── lib/                    # Utility functions
-│   ├── arcade/             # Game rules, drawing, saved coins and prizes
+│   ├── arcade/             # Game rules, drawing, sounds, saved coins and prizes
 │   └── utils.ts
 └── types/                  # TypeScript type definitions
     └── index.ts
@@ -100,6 +100,9 @@ Edit `src/data/experience.ts` to update your work history.
 
 ### Update Skills
 Edit `src/data/skills.ts` to update your technical skills and proficiency levels.
+
+### Change Arcade Sounds
+The sounds are small mp3 files in `public/sounds/arcade`. To change one, replace the file and keep its name. For the volume of all of them, change `VOLUME` in `src/lib/arcade/sound.ts`.
 
 ### Change Colors
 The color palette is defined in the `@theme` block at the top of `src/app/globals.css`. The main accent color is `#3B82F6` (blue).

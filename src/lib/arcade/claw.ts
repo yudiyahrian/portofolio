@@ -19,8 +19,10 @@ const REACH = 10.5; // how far off-center the claw can still touch a plushie
 const FIRM = 3.5; // closer than this and the grip never slips
 const GRAVITY = 520;
 const STEP = 1 / 120;
+const NOTCH = 6; // the motor ticks once every so many pixels
 
 export type Phase = "idle" | "aim" | "drop" | "grab" | "lift" | "carry" | "release";
+export type ClawSound = "motor" | "grab" | "fall" | "land";
 
 export interface Plushie {
   id: string;
@@ -46,6 +48,8 @@ export class ClawGame {
   input = 0;
   /** What fell down the chute during this turn. */
   won: string[] = [];
+  /** Called when there is something to hear */
+  onSound: (sound: ClawSound) => void = () => {};
 
   private velocity = 0;
   private swingSpeed = 0;
@@ -56,6 +60,7 @@ export class ClawGame {
   private slipAfter = Infinity;
   private spare = 0;
   private stillFor = 0;
+  private travel = 0;
 
   constructor(
     ids: string[],
@@ -152,6 +157,7 @@ export class ClawGame {
   // ── Claw ───────────────────────────────────────────────────────────────────
 
   private moveClaw() {
+    const from = this.x + this.y;
     let goal = 0;
     if (this.phase === "aim") {
       goal = this.input * 52;
@@ -189,6 +195,7 @@ export class ClawGame {
         if (touching || this.y >= LOWEST) {
           this.reach = this.withinReach(); // judged before the fingers pull it in
           this.next("grab");
+          this.onSound("grab");
         }
         break;
       }
@@ -207,7 +214,10 @@ export class ClawGame {
         }
         break;
       case "carry":
-        if (this.x <= PARK && Math.abs(this.swing) < 0.12) this.next("release");
+        if (this.x <= PARK && Math.abs(this.swing) < 0.12) {
+          this.next("release");
+          this.onSound("grab");
+        }
         break;
       case "release":
         this.grip = Math.max(0, 1 - this.timer / 0.2);
@@ -216,6 +226,12 @@ export class ClawGame {
           this.next("idle");
         }
         break;
+    }
+
+    this.travel += Math.abs(this.x + this.y - from);
+    if (this.travel > NOTCH) {
+      this.travel = 0;
+      this.onSound("motor");
     }
 
     if (this.held) {
@@ -227,7 +243,10 @@ export class ClawGame {
       p.spin = 0;
       p.angle += (this.swing * 0.6 - p.angle) * 6 * STEP;
       if (this.phase !== "grab") this.slipAfter -= STEP;
-      if (this.slipAfter <= 0) this.letGo();
+      if (this.slipAfter <= 0) {
+        this.letGo();
+        this.onSound("fall");
+      }
     }
   }
 
@@ -325,6 +344,7 @@ export class ClawGame {
 
       if (p.y > HEIGHT + RADIUS * 2) {
         this.won.push(p.id);
+        this.onSound("land");
         this.plushies.splice(i, 1);
       }
     }

@@ -1,4 +1,5 @@
 import { OPPONENTS, type Opponent } from "@/lib/arcade/opponents";
+import { playSound } from "@/lib/arcade/sound";
 import { cn } from "@/lib/utils";
 
 interface OpponentPickerProps {
@@ -27,7 +28,10 @@ export default function OpponentPicker({ value, onChange, keyboardForTwo = false
             name="opponent"
             className="peer sr-only"
             checked={value === o.id}
-            onChange={() => onChange(o.id)}
+            onChange={() => {
+              playSound("blip");
+              onChange(o.id);
+            }}
           />
           <span
             className={cn(

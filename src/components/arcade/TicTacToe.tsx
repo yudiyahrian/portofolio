@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { rewardFor, type Opponent } from "@/lib/arcade/opponents";
+import { playCoins, playSound } from "@/lib/arcade/sound";
 import { addCoins } from "@/lib/arcade/store";
 import { DRAW, canPlayIn, newGame, pickMove, play, type Game } from "@/lib/arcade/ticTacToe";
 import { cn } from "@/lib/utils";
@@ -53,6 +54,19 @@ function describe(game: Game, opponent: Opponent): string {
   return game.next === -1 ? `${who}: play in any lit board` : `${who}: play in the ${PLACES[game.next]} board`;
 }
 
+/** What a move sounds like. O is lower than X, so you can hear whose it was. */
+function playMove(before: Game, after: Game, opponent: Opponent) {
+  const pitch = before.turn === 1 ? 1 : 0.75;
+  playSound("mark", { pitch });
+  if (after.result) {
+    const lost = after.result === 2 && opponent !== "friend";
+    playSound(after.result === DRAW ? "miss" : lost ? "lose" : "win", { after: 0.15 });
+    if (after.result === 1) playCoins(rewardFor(opponent), 1.7);
+  } else if (after.boards[Math.floor(after.last / 9)] === before.turn) {
+    playSound("claim", { pitch, after: 0.08 });
+  }
+}
+
 export default function TicTacToe() {
   const [game, setGame] = useState<Game>(newGame);
   const [opponent, setOpponent] = useState<Opponent>("easy");
@@ -63,15 +77,24 @@ export default function TicTacToe() {
 
   useEffect(() => {
     if (!waiting) return;
-    const timer = setTimeout(() => setGame(play(game, pickMove(game, opponent))), 550);
+    const timer = setTimeout(() => {
+      const next = play(game, pickMove(game, opponent));
+      setGame(next);
+      playMove(game, next, opponent);
+    }, 550);
     return () => clearTimeout(timer);
   }, [waiting, game, opponent]);
 
   function choose(move: number) {
     setCursor(move);
-    if (waiting || game.squares[move] || !canPlayIn(game, Math.floor(move / 9))) return;
+    if (waiting) return;
+    if (game.squares[move] || !canPlayIn(game, Math.floor(move / 9))) {
+      playSound("no");
+      return;
+    }
     const next = play(game, move);
     setGame(next);
+    playMove(game, next, opponent);
     if (next.result === 1) addCoins(rewardFor(opponent));
   }
 
@@ -168,7 +191,10 @@ export default function TicTacToe() {
         />
         <button
           type="button"
-          onClick={() => setGame(newGame())}
+          onClick={() => {
+            playSound("start");
+            setGame(newGame());
+          }}
           className="font-pixel text-[10px] leading-relaxed px-3 border-3 border-[#1a1c2c] bg-green-700 hover:bg-green-600 text-white cursor-pointer"
         >
           NEW GAME

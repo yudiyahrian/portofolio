@@ -5,6 +5,7 @@ import Link from "next/link";
 import type { Plush } from "@/data/arcade";
 import { ClawGame, HEIGHT, WIDTH, type Phase } from "@/lib/arcade/claw";
 import { drawBackdrop, drawScene } from "@/lib/arcade/clawDrawing";
+import { playCoins, playSound } from "@/lib/arcade/sound";
 import { addCoins, collect, readSave, spendCoin, useArcadeSave } from "@/lib/arcade/store";
 import { cn } from "@/lib/utils";
 import Arrow from "@/components/arcade/Arrow";
@@ -40,6 +41,8 @@ export default function ClawMachine({ plushies }: ClawMachineProps) {
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const game = new ClawGame(inside, !calm);
     machine.current = game;
+    // The motor hums lower as the claw goes down
+    game.onSound = (sound) => playSound(sound, { pitch: sound === "motor" ? 1.5 - game.y / 140 : 1 });
     setEmpty(inside.length === 0);
 
     const sprites = new Map(plushies.map((p) => [p.id, p.sprite]));
@@ -54,6 +57,7 @@ export default function ClawMachine({ plushies }: ClawMachineProps) {
       won.forEach((p) => collect("plushies", p.id));
       setPrizes(won);
       setEmpty(game.plushies.length === 0);
+      playSound(!won.length ? "miss" : game.plushies.length ? "prize" : "win");
       if (game.plushies.length === 0) setMessage("You emptied the machine!");
       else if (won.length > 1) setMessage(`${won.length} at once!`);
       else setMessage(won.length ? `You got ${won[0].name}!` : "It got away. Try again!");
@@ -98,16 +102,19 @@ export default function ClawMachine({ plushies }: ClawMachineProps) {
       game.drop();
     } else if (game.phase === "idle") {
       if (game.plushies.length === 0) {
+        playSound("start");
         game.fill(plushies.map((p) => p.id));
         setPrizes([]);
         setEmpty(false);
         setMessage("Full again. Press start to play");
       } else if (spendCoin()) {
+        playSound("coin");
         setPrizes([]);
         setSpot("");
         game.start();
       } else {
         addCoins(3);
+        playCoins(3);
         setMessage("Someone left 3 coins in the coin return!");
       }
     }

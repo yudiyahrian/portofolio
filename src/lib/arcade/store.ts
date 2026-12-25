@@ -2,15 +2,16 @@
 
 import { useSyncExternalStore } from "react";
 
-/** Coins and prizes. They stay in the visitor's own browser. */
+/** Coins, prizes and whether the sound is on. They stay in the visitor's own browser. */
 export interface ArcadeSave {
   coins: number;
   plushies: string[];
   snacks: string[];
+  sound: boolean;
 }
 
 const KEY = "yudiya-arcade";
-const FRESH: ArcadeSave = { coins: 3, plushies: [], snacks: [] };
+const FRESH: ArcadeSave = { coins: 3, plushies: [], snacks: [], sound: false };
 
 let save: ArcadeSave | null = null;
 const listeners = new Set<() => void>();
@@ -25,6 +26,7 @@ function load(): ArcadeSave {
       coins: Number.isInteger(stored.coins) && stored.coins >= 0 ? stored.coins : FRESH.coins,
       plushies: strings(stored.plushies),
       snacks: strings(stored.snacks),
+      sound: stored.sound === true,
     };
   } catch {
     return FRESH; // storage is blocked or damaged: start over
@@ -62,6 +64,10 @@ function subscribe(listener: () => void) {
 
 export function useArcadeSave(): ArcadeSave {
   return useSyncExternalStore(subscribe, readSave, () => FRESH);
+}
+
+export function setSound(sound: boolean) {
+  write({ ...readSave(), sound });
 }
 
 export function addCoins(amount: number) {

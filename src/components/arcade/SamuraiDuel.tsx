@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Duel, FULL_HEALTH, HEIGHT, WIDTH, WINS_NEEDED, type Phase, type Side } from "@/lib/arcade/duel";
 import { DuelPainter } from "@/lib/arcade/duelDrawing";
 import { rewardFor, type Opponent } from "@/lib/arcade/opponents";
+import { playCoins, playSound } from "@/lib/arcade/sound";
 import { addCoins } from "@/lib/arcade/store";
 import { cn } from "@/lib/utils";
 import Arrow from "@/components/arcade/Arrow";
@@ -79,6 +80,11 @@ export default function SamuraiDuel() {
     if (!ctx) return;
     const duel = new Duel();
     game.current = duel;
+    duel.onSound = (sound, side) => {
+      // Blue sounds lower than red, and no two swings are exactly the same
+      const pitch = side === undefined ? 1 : (side === 0 ? 1.04 : 0.9) * (0.97 + Math.random() * 0.06);
+      playSound(sound, { pitch });
+    };
     const painter = new DuelPainter(ctx, window.matchMedia("(prefers-reduced-motion: reduce)").matches);
     let previous = 0;
     let shown = "";
@@ -91,7 +97,11 @@ export default function SamuraiDuel() {
 
       if (before === "after" && duel.phase === "menu" && duel.champion !== null) {
         setResult(resultOf(duel.champion, against.current));
-        if (duel.champion === 0) addCoins(rewardFor(against.current));
+        playSound(duel.champion === 1 && against.current !== "friend" ? "lose" : "win");
+        if (duel.champion === 0) {
+          addCoins(rewardFor(against.current));
+          playCoins(rewardFor(against.current), 1.55);
+        }
       }
       const next = readScreen(duel, namesFor(against.current));
       if (JSON.stringify(next) !== shown) {

@@ -36,12 +36,14 @@ export const WINDUP = 16; // the sword isn't out yet: a warning for the other fi
 export const SWING = 7; // now it can hit
 export const RECOVER = 22; // after a miss you stand there, open. After a hit only half as long.
 const STRIKE = WINDUP + SWING;
+const SWISH = WINDUP - 4; // a swing is loudest a moment after its sound starts
 export const REACH = 92; // from the middle of the body to the tip of the sword, the same for both
 const TOP = 60; // how high a swing goes
 
 export type Phase = "menu" | "ready" | "fight" | "after";
 export type Act = "free" | "swing" | "hurt" | "clash" | "down";
 export type Side = 0 | 1;
+export type DuelSound = "round" | "fight" | "jump" | "swing" | "hit" | "clash" | "ko" | "time" | "blip";
 
 export interface Fighter {
   x: number;
@@ -116,6 +118,8 @@ export class Duel {
   timer = 0;
   /** Ticks since the machine was switched on: the animations run on this */
   tick = 0;
+  /** Called when there is something to hear, with the fighter it comes from */
+  onSound: (sound: DuelSound, side?: Side) => void = () => {};
 
   private level: Level | null = null;
   private buttons = this.release();
@@ -183,6 +187,8 @@ export class Duel {
   private enter(phase: Phase) {
     this.phase = phase;
     this.timer = 0;
+    if (phase === "ready") this.onSound("round");
+    if (phase === "fight") this.onSound("fight");
   }
 
   private beginRound() {
@@ -229,10 +235,18 @@ export class Duel {
 
     if (this.phase === "fight") {
       this.strike();
-      if (this.phase === "fight" && --this.clock <= 0) {
-        const [a, b] = this.fighters;
-        this.endRound(a.health === b.health ? null : a.health > b.health ? 0 : 1, false);
-      }
+      if (this.phase === "fight") this.countDown();
+    }
+  }
+
+  private countDown() {
+    this.clock--;
+    if (this.clock <= 0) {
+      const [a, b] = this.fighters;
+      this.onSound("time");
+      this.endRound(a.health === b.health ? null : a.health > b.health ? 0 : 1, false);
+    } else if (this.clock <= 5 * TICKS && this.clock % TICKS === 0) {
+      this.onSound("blip");
     }
   }
 
@@ -249,6 +263,7 @@ export class Duel {
       if (me.act === "hurt") me.safe = SAFE;
       this.act(me, "free");
     }
+    if (me.act === "swing" && me.tick === SWISH) this.onSound("swing", side);
 
     const fighting = this.phase === "fight";
     const facing = other.x === me.x ? me.face : other.x > me.x ? 1 : -1;
@@ -262,6 +277,7 @@ export class Duel {
       } else if (buttons.jump > 0 && me.y === 0) {
         buttons.jump = 0;
         me.vy = JUMP;
+        this.onSound("jump", side);
       }
     }
     buttons.jump = Math.max(0, buttons.jump - 1);
@@ -327,6 +343,7 @@ export class Duel {
       }
       this.sparks.push({ kind: "clash", x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 + 34, age: 0 });
       this.freeze = 6;
+      this.onSound("clash");
       return;
     }
 
@@ -340,7 +357,12 @@ export class Duel {
     this.act(other, other.health > 0 ? "hurt" : "down");
     this.sparks.push({ kind: "hit", x: other.x, y: other.y + 32, age: 0 });
     this.freeze = other.health > 0 ? 6 : 14;
-    if (other.health === 0) this.endRound(side, true);
+    if (other.health > 0) {
+      this.onSound("hit", (1 - side) as Side);
+    } else {
+      this.onSound("ko");
+      this.endRound(side, true);
+    }
   }
 
   /** The computer plays blue. It has the same buttons as you, and sees your swing as late as a person would. */

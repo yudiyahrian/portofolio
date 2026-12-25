@@ -4,6 +4,8 @@ import { arcadeGames, type ArcadeGame } from "@/data/arcade";
 import { cn } from "@/lib/utils";
 import Arrow from "@/components/arcade/Arrow";
 import CoinCount from "@/components/arcade/CoinCount";
+import MachineLink from "@/components/arcade/MachineLink";
+import SoundButton from "@/components/arcade/SoundButton";
 
 interface ArcadeRoomProps {
   /** Slug of the machine you are standing at */
@@ -37,7 +39,10 @@ export default function ArcadeRoom({ game, wide = false, children }: ArcadeRoomP
             <Arrow direction="left" className="h-3" />
             ARCADE
           </Link>
-          <CoinCount />
+          <div className="flex items-center gap-6">
+            <SoundButton />
+            <CoinCount />
+          </div>
         </div>
         <div className="flex items-end justify-between">
           <Neighbor game={left} className={show} />
@@ -51,7 +56,7 @@ export default function ArcadeRoom({ game, wide = false, children }: ArcadeRoomP
 
 function Neighbor({ game, className }: { game: ArcadeGame; className: string }) {
   return (
-    <Link
+    <MachineLink
       href={`/arcade/${game.slug}`}
       className={cn("group hidden w-54 shrink-0 text-center text-slate-400 hover:text-white transition-colors", className)}
     >
@@ -65,6 +70,6 @@ function Neighbor({ game, className }: { game: ArcadeGame; className: string }) 
         loading="eager"
         className="image-rendering-pixel w-54 h-78 brightness-40 group-hover:brightness-100 group-focus-visible:brightness-100 transition-[filter]"
       />
-    </Link>
+    </MachineLink>
   );
 }
