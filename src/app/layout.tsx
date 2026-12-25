@@ -62,7 +62,13 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${pixel.variable}`} suppressHydrationWarning>
+    // data-scroll-behavior: Next.js needs it with smooth scrolling, or a new page can open halfway down
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${inter.variable} ${pixel.variable}`}
+      suppressHydrationWarning
+    >
       <body className="font-body bg-white dark:bg-dark-900 text-dark-900 dark:text-white antialiased">
         <ThemeProvider>
           <PixelParticles />
