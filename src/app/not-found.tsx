@@ -8,9 +8,9 @@ export default function NotFound() {
         <div className="font-pixel text-8xl sm:text-9xl text-pixel-blue mb-4 animate-pixel-float">
           404
         </div>
-        <div className="font-pixel text-lg text-dark-900 dark:text-white mb-2 leading-relaxed">
+        <h1 className="font-pixel text-lg text-dark-900 dark:text-white mb-2 leading-relaxed">
           PAGE NOT FOUND
-        </div>
+        </h1>
         <p className="text-slate-500 mb-2">The page you&apos;re looking for doesn&apos;t exist.</p>
         <div className="font-pixel text-xs text-slate-600 mb-8 animate-pixel-blink">
           INSERT COIN TO CONTINUE...

@@ -135,6 +135,10 @@ export async function POST(request: NextRequest) {
     if (notifyResult.status === "rejected") {
       throw notifyResult.reason;
     }
+    // Resend doesn't throw when it refuses an email, it returns the reason here
+    if (notifyResult.value.error) {
+      throw notifyResult.value.error;
+    }
 
     // Auto-reply failure is non-critical — just log it
     // if (autoReplyResult.status === "rejected") {

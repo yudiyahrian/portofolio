@@ -194,6 +194,7 @@ export default function ContactPage() {
       <section className="section-container">
         <ScrollReveal>
           <SectionHeader
+            as="h1"
             title="GET IN TOUCH"
             subtitle="Have a project in mind or want to chat? I respond within 24 hours."
             accent="// CONTACT.EXE"
@@ -328,11 +329,8 @@ export default function ContactPage() {
                     <h3 className="font-pixel text-sm text-dark-900 dark:text-white mb-3 leading-relaxed">
                       MESSAGE SENT!
                     </h3>
-                    <p className="text-slate-500 text-sm mb-2 leading-relaxed">
+                    <p className="text-slate-500 text-sm mb-8 leading-relaxed">
                       Thanks for reaching out. I&apos;ll reply within 24 hours.
-                    </p>
-                    <p className="text-slate-400 text-xs mb-8">
-                      Check your inbox — I&apos;ve sent you a confirmation email too.
                     </p>
                     <button onClick={resetForm} className="pixel-btn-secondary flex items-center gap-2">
                       <RefreshCw size={12} />

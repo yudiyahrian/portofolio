@@ -7,7 +7,7 @@ import ScrollReveal from "@/components/ui/ScrollReveal";
 
 export const metadata: Metadata = {
   title: "Experience",
-  description: `${siteConfig.name}'s professional experience — 6 years of fullstack engineering, Flutter development, and technical leadership.`,
+  description: `${siteConfig.name}'s professional experience — ${siteConfig.stats.yearsExperience}+ years of fullstack engineering and Flutter development.`,
 };
 
 const typeColors: Record<string, string> = {
@@ -23,6 +23,7 @@ export default function ExperiencePage() {
       <section className="section-container">
         <ScrollReveal>
           <SectionHeader
+            as="h1"
             title="WORK EXPERIENCE"
             subtitle="My professional journey building production software across startups and agencies."
             accent="// CAREER_HISTORY.LOG"

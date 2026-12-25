@@ -47,6 +47,7 @@ export default function BlogList({ posts: blogPosts }: { posts: Omit<BlogPost, "
       <section className="section-container">
         <ScrollReveal>
           <SectionHeader
+            as="h1"
             title="BLOG"
             subtitle="Deep dives, tutorials, and opinions on software engineering and AI."
             accent="// DEV_BLOG"

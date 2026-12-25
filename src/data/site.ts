@@ -14,8 +14,8 @@ export const siteConfig = {
   description:
     "Full-Stack Developer with 2+ years of experience building cross-platform mobile and web applications. Specialized in Flutter, Next.js, Laravel, and Firebase.",
   tagline: "Fullstack & Mobile Developer",
-  url: "https://yudiya-porto.vercel.app",
-  ogImage: "https://yudiya-porto.vercel.app/og-image.png",
+  url: "https://www.yudiya.my.id",
+  ogImage: "https://www.yudiya.my.id/og-image.png",
   email: "yudiyaahrian@gmail.com",
   location: "Depok, Jawa Barat, Indonesia",
   openToWork: true,

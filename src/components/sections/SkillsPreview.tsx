@@ -7,7 +7,8 @@ import PixelProgressBar from "@/components/ui/PixelProgressBar";
 
 export default function SkillsPreview() {
   const topSkills = skills
-    .filter((s) => s.level >= 82)
+    // Dart, for example, is in two categories: show it once
+    .filter((s, i) => s.level >= 82 && skills.findIndex((other) => other.name === s.name) === i)
     .sort((a, b) => b.level - a.level)
     .slice(0, 8);
 

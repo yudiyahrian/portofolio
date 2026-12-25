@@ -44,6 +44,7 @@ export default function ProjectList({ projects }: { projects: ProjectSummary[] }
       <section className="section-container">
         <ScrollReveal>
           <SectionHeader
+            as="h1"
             title="ALL PROJECTS"
             subtitle="Production applications and open-source projects I've built."
             accent="// PROJECT_VAULT"

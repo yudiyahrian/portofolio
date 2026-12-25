@@ -16,6 +16,7 @@ export default function SkillsPage() {
       <section className="section-container">
         <ScrollReveal>
           <SectionHeader
+            as="h1"
             title="SKILLS & EXPERTISE"
             subtitle="Technologies I work with daily in production environments, from mobile to fullstack."
             accent="// ABILITIES_TREE"

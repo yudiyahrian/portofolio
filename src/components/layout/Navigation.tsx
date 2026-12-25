@@ -4,9 +4,10 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
-import { Menu, X, Moon, Sun, Download, Terminal } from "lucide-react";
+import { Menu, X, Moon, Sun, Download } from "lucide-react";
 import { TbBrandGithub, TbBrandTwitter, TbBrandLinkedin } from "react-icons/tb";
 import { siteConfig } from "@/data/site";
+import YaIcon from "@/components/ui/YaIcon";
 
 export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
@@ -47,16 +48,16 @@ export default function Navigation() {
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 group" aria-label="Yudiya Portfolio - Home">
             <div className="w-8 h-8 bg-pixel-blue border-2 border-blue-400 flex items-center justify-center relative overflow-hidden group-hover:animate-pixel-float">
-              <Terminal size={14} className="text-white" />
+              <YaIcon size={22} className="text-white" />
               <div className="absolute inset-0 bg-linear-to-br from-white/20 to-transparent" />
             </div>
             <span className="font-pixel text-xs text-dark-900 dark:text-white hidden sm:block leading-relaxed">
-              YUDIYA<span className="text-pixel-blue">.DEV</span>
+              YUDIYA<span className="text-pixel-blue">.MY.ID</span>
             </span>
           </Link>
 
           {/* Desktop nav — icon is now a LucideIcon component */}
-          <div className="hidden lg:flex items-center gap-1" role="menubar">
+          <div className="hidden xl:flex items-center" role="menubar">
             {siteConfig.nav.map((item) => {
               const isActive = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href));
               const Icon = item.icon; // LucideIcon component
@@ -67,7 +68,7 @@ export default function Navigation() {
                   prefetch={false}
                   role="menuitem"
                   className={[
-                    "flex items-center gap-1.5 font-pixel text-[9px] px-3 py-2 transition-all duration-100 relative group",
+                    "flex items-center gap-1.5 font-pixel text-[9px] px-2 py-2 transition-all duration-100 relative group",
                     isActive
                       ? "text-pixel-blue"
                       : "text-dark-600 dark:text-slate-400 hover:text-dark-900 dark:hover:text-white"
@@ -122,7 +123,7 @@ export default function Navigation() {
 
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="lg:hidden w-9 h-9 flex items-center justify-center border-3 border-dark-300 dark:border-dark-600 text-dark-900 dark:text-white hover:border-pixel-blue hover:text-pixel-blue transition-colors"
+              className="xl:hidden w-9 h-9 flex items-center justify-center border-3 border-dark-300 dark:border-dark-600 text-dark-900 dark:text-white hover:border-pixel-blue hover:text-pixel-blue transition-colors"
               aria-label={isOpen ? "Close menu" : "Open menu"}
               aria-expanded={isOpen}
               aria-controls="mobile-menu"
@@ -137,12 +138,12 @@ export default function Navigation() {
       {isOpen && (
           <>
             <div
-              className="fixed inset-0 bg-black/70 backdrop-blur-sm z-40 lg:hidden"
+              className="fixed inset-0 bg-black/70 backdrop-blur-sm z-40 xl:hidden"
               onClick={() => setIsOpen(false)} aria-hidden="true"
             />
             <div
               id="mobile-menu"
-              className="mobile-menu-enter fixed top-0 right-0 bottom-0 w-80 max-w-full bg-dark-900 border-l-3 border-dark-600 z-50 lg:hidden flex flex-col"
+              className="mobile-menu-enter fixed top-0 right-0 bottom-0 w-80 max-w-full bg-dark-900 border-l-3 border-dark-600 z-50 xl:hidden flex flex-col"
               role="dialog" aria-label="Mobile navigation"
             >
               <div className="flex items-center justify-between p-4 border-b-3 border-dark-700">

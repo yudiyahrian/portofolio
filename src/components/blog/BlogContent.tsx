@@ -65,12 +65,12 @@ export default function BlogContent({ content }: BlogContentProps) {
         continue;
       }
 
-      // H1
+      // Title inside a post: the page itself already has the h1
       if (line.startsWith("# ")) {
         elements.push(
-          <h1 key={i} className="font-pixel text-xl text-dark-900 dark:text-white mt-8 mb-4 leading-relaxed">
+          <h2 key={i} className="font-pixel text-xl text-dark-900 dark:text-white mt-8 mb-4 leading-relaxed">
             {line.slice(2)}
-          </h1>
+          </h2>
         );
         i++;
         continue;

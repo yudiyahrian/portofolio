@@ -28,10 +28,12 @@ export const metadata: Metadata = {
   keywords: ["Fullstack Engineer", "Flutter Developer", "Next.js", "Go", "Laravel", "AI/RAG", "TypeScript", "Portfolio", "Software Engineer", "Tokyo"],
   authors: [{ name: siteConfig.name, url: siteConfig.url }],
   creator: siteConfig.name,
+  // "./" resolves to the address of the page being viewed
+  alternates: { canonical: "./" },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: siteConfig.url,
+    url: "./",
     title: `${siteConfig.name} — ${siteConfig.tagline}`,
     description: siteConfig.description,
     siteName: siteConfig.name,

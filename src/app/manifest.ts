@@ -3,7 +3,7 @@ import { MetadataRoute } from "next";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Yudiya Ahrian — Flutter & Fullstack Developer",
-    short_name: "Yudiya.dev",
+    short_name: "yudiya.my.id",
     description:
       "Flutter Developer & Fullstack Engineer building cross-platform mobile and web applications.",
     start_url: "/",

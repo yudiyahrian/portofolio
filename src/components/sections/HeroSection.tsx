@@ -41,14 +41,10 @@ export default function HeroSection() {
           </div>
 
           {/* Name */}
-          <div>
-            <h1 className="font-pixel text-3xl sm:text-4xl lg:text-5xl text-dark-900 dark:text-white leading-relaxed mb-2">
-              YUDIYA
-            </h1>
-            <h1 className="font-pixel text-3xl sm:text-4xl lg:text-5xl leading-relaxed mb-6">
-              <span className="text-blue-600 dark:text-blue-400">AHRIAN</span>
-            </h1>
-          </div>
+          <h1 className="font-pixel text-3xl sm:text-4xl lg:text-5xl leading-relaxed mb-6">
+            <span className="block text-dark-900 dark:text-white mb-2">YUDIYA</span>{" "}
+            <span className="block text-blue-600 dark:text-blue-400">AHRIAN</span>
+          </h1>
 
           {/* Typewriter role */}
           <div className="mb-6">

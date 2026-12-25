@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { Terminal } from "lucide-react";
 import { TbBrandGithub, TbBrandLinkedin } from "react-icons/tb";
 import { siteConfig } from "@/data/site";
+import YaIcon from "@/components/ui/YaIcon";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -19,10 +19,10 @@ export default function Footer() {
           <div>
             <div className="flex items-center gap-2 mb-4">
               <div className="w-8 h-8 bg-pixel-blue border-2 border-blue-400 flex items-center justify-center">
-                <Terminal size={14} className="text-white" />
+                <YaIcon size={22} className="text-white" />
               </div>
               <span className="font-pixel text-xs text-white">
-                YUDIYA<span className="text-pixel-blue">.DEV</span>
+                YUDIYA<span className="text-pixel-blue">.MY.ID</span>
               </span>
             </div>
             <p className="text-slate-400 text-sm leading-relaxed max-w-xs">
@@ -41,9 +41,9 @@ export default function Footer() {
 
           {/* Navigation */}
           <div>
-            <h3 className="font-pixel text-[9px] text-slate-300 mb-4">
+            <h2 className="font-pixel text-[9px] text-slate-300 mb-4">
               NAVIGATION
-            </h3>
+            </h2>
             <nav aria-label="Footer navigation">
               <ul className="space-y-2">
                 {siteConfig.nav.map((item) => (
@@ -65,9 +65,9 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h3 className="font-pixel text-[9px] text-slate-300 mb-4">
+            <h2 className="font-pixel text-[9px] text-slate-300 mb-4">
               CONNECT
-            </h3>
+            </h2>
             <div className="space-y-3">
               <a
                 href={`mailto:${siteConfig.email}`}

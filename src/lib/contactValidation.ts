@@ -18,13 +18,18 @@ export interface ValidationResult {
   data?: ContactFormData;
 }
 
-// Suspicious patterns commonly used in spam / injection attempts
+// Phrases commonly used in spam
 const SPAM_PATTERNS = [
-  /https?:\/\//gi,             // URLs in name field
   /\bviagra\b/i,
   /\bcasino\b/i,
   /\bseo\b.*\bservice/i,
   /\bclick here\b/i,
+];
+
+// Never part of a real name, but fine in a message: people paste links to
+// job posts and write things like "JavaScript: React" or "cc: my manager"
+const NAME_PATTERNS = [
+  /https?:\/\//i,
   /content-type:/i,            // Header injection
   /bcc:/i,
   /cc:/i,
@@ -32,8 +37,8 @@ const SPAM_PATTERNS = [
   /javascript:/i,
 ];
 
-function containsSpam(text: string): boolean {
-  return SPAM_PATTERNS.some((pattern) => pattern.test(text));
+function matchesAny(text: string, patterns: RegExp[]): boolean {
+  return patterns.some((pattern) => pattern.test(text));
 }
 
 function sanitize(str: string): string {
@@ -69,7 +74,7 @@ export function validateContactForm(raw: Record<string, unknown>): ValidationRes
     errors.push({ field: "name", message: "Name must be at least 2 characters." });
   } else if (name.length > 100) {
     errors.push({ field: "name", message: "Name must be under 100 characters." });
-  } else if (containsSpam(name)) {
+  } else if (matchesAny(name, [...SPAM_PATTERNS, ...NAME_PATTERNS])) {
     errors.push({ field: "name", message: "Name contains invalid content." });
   }
 
@@ -100,7 +105,7 @@ export function validateContactForm(raw: Record<string, unknown>): ValidationRes
     errors.push({ field: "message", message: "Message must be at least 20 characters." });
   } else if (message.length > 5000) {
     errors.push({ field: "message", message: "Message must be under 5,000 characters." });
-  } else if (containsSpam(message)) {
+  } else if (matchesAny(message, SPAM_PATTERNS)) {
     errors.push({ field: "message", message: "Message contains invalid content." });
   }
 
