@@ -6,6 +6,7 @@ import {
   Zap,
   BookOpen,
   Mail,
+  Gamepad2,
 } from "lucide-react";
 
 export const siteConfig = {
@@ -31,6 +32,7 @@ export const siteConfig = {
     { label: "Projects", href: "/projects", icon: Rocket },
     { label: "Skills", href: "/skills", icon: Zap },
     { label: "Blog", href: "/blog", icon: BookOpen },
+    { label: "Arcade", href: "/arcade", icon: Gamepad2 },
     { label: "Contact", href: "/contact", icon: Mail },
   ],
   roles: [

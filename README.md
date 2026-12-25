@@ -1,10 +1,13 @@
-# Misaki Portfolio — 8-Bit Retro Developer
+# Yudiya Ahrian — Portfolio
 
-A production-ready developer portfolio with a retro 8-bit arcade aesthetic built with Next.js 14, TypeScript, Tailwind CSS, and Framer Motion.
+My developer portfolio, with a retro 8-bit look and an arcade you can play in: **[www.yudiya.my.id](https://www.yudiya.my.id)**
+
+Built with Next.js 16, TypeScript, Tailwind CSS, and Framer Motion.
 
 ## ✨ Features
 
 - 🎮 **Retro 8-bit design** — pixel borders, animations, CRT overlay, floating particles
+- 🕹️ **Arcade** — a fighting game, Ultimate Tic-Tac-Toe, a claw machine and a vending machine, at `/arcade`
 - 📱 **Fully responsive** — mobile-first design, hamburger menu with slide-out nav
 - 🌙 **Dark/Light mode** — system preference detection with manual toggle
 - ⚡ **Performance** — Server Components by default, static generation, optimized images
@@ -14,9 +17,9 @@ A production-ready developer portfolio with a retro 8-bit arcade aesthetic built
 
 ## 📦 Tech Stack
 
-- **Framework**: Next.js 14 (App Router)
+- **Framework**: Next.js 16 (App Router)
 - **Language**: TypeScript
-- **Styling**: Tailwind CSS v3
+- **Styling**: Tailwind CSS v4
 - **Animation**: Framer Motion
 - **Icons**: Lucide React
 - **Code highlighting**: react-syntax-highlighter
@@ -26,8 +29,8 @@ A production-ready developer portfolio with a retro 8-bit arcade aesthetic built
 
 ```bash
 # Clone the repository
-git clone https://github.com/misaki-dev/portfolio.git
-cd misaki-portfolio
+git clone https://github.com/yudiyahrian/portofolio.git
+cd portofolio
 
 # Install dependencies
 npm install
@@ -44,6 +47,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 src/
 ├── app/                    # Next.js App Router pages
 │   ├── about/
+│   ├── arcade/             # Lobby and one page per game
 │   ├── blog/[slug]/
 │   ├── contact/
 │   ├── experience/
@@ -58,6 +62,7 @@ src/
 │   ├── robots.ts
 │   └── sitemap.ts
 ├── components/
+│   ├── arcade/             # The machines and the room around them
 │   ├── blog/               # Blog-specific components
 │   ├── effects/            # Visual effects (particles, CRT)
 │   ├── layout/             # Navigation, Footer
@@ -66,12 +71,14 @@ src/
 │   └── ui/                 # Reusable UI components
 ├── data/                   # Content data files
 │   ├── achievements.ts
+│   ├── arcade.ts           # Machines and prizes
 │   ├── blog.ts
 │   ├── experience.ts
 │   ├── projects.ts
 │   ├── site.ts
 │   └── skills.ts
 ├── lib/                    # Utility functions
+│   ├── arcade/             # Game rules, drawing, saved coins and prizes
 │   └── utils.ts
 └── types/                  # TypeScript type definitions
     └── index.ts
@@ -95,7 +102,7 @@ Edit `src/data/experience.ts` to update your work history.
 Edit `src/data/skills.ts` to update your technical skills and proficiency levels.
 
 ### Change Colors
-The color palette is defined in `tailwind.config.ts`. The main accent color is `#3B82F6` (blue).
+The color palette is defined in the `@theme` block at the top of `src/app/globals.css`. The main accent color is `#3B82F6` (blue).
 
 ## 🚢 Deployment
 
@@ -115,13 +122,14 @@ The `vercel.json` config is already set up with security headers and caching.
 
 ### Environment Variables
 
-No environment variables are required for the base portfolio. For contact form functionality, you'd add:
+Only the contact form needs them. Copy `.env.local.example` to `.env.local` and fill in:
 
 ```env
-# Optional: for contact form API route
 RESEND_API_KEY=your_resend_api_key
-CONTACT_EMAIL=your@email.com
+FROM_EMAIL=onboarding@resend.dev
 ```
+
+On Vercel, add the same two under **Settings → Environment Variables**.
 
 ## 📊 Performance
 
@@ -130,6 +138,10 @@ The project targets Lighthouse 90+ scores:
 - **Accessibility**: Semantic HTML + ARIA labels
 - **Best Practices**: Security headers + HTTPS
 - **SEO**: Full metadata, sitemap, robots.txt
+
+## 🙏 Credits
+
+The fighters in Samurai Duel are [Martial Hero](https://luizmelo.itch.io/martial-hero) and [Martial Hero 2](https://luizmelo.itch.io/martial-hero-2) by LuizMelo (CC0).
 
 ## 📝 License
 

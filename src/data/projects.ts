@@ -412,6 +412,7 @@ This project was built as both a learning exercise and a portfolio piece to demo
     ],
     category: "web",
     github: "https://github.com/yudiyahrian/web-fighting-game",
+    demo: "/arcade/samurai-duel",
     featured: false,
     status: "completed",
     year: 2024,

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { TbBrandGithub, TbBrandLinkedin } from "react-icons/tb";
 import { siteConfig } from "@/data/site";
 import YaIcon from "@/components/ui/YaIcon";
+import Sprite from "@/components/arcade/Sprite";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -105,9 +106,13 @@ export default function Footer() {
           <p className="font-pixel text-[7px] text-slate-400 text-center sm:text-left">
             © {currentYear} MUHAMAD YUDIYA AHRIAN. ALL RIGHTS RESERVED.
           </p>
-          <div className="font-pixel text-[7px] text-slate-400">
+          <Link
+            href="/arcade"
+            className="flex items-center gap-2 font-pixel text-[10px] text-pixel-yellow hover:text-white transition-colors"
+          >
+            <Sprite sheet="coin" />
             INSERT COIN TO CONTINUE
-          </div>
+          </Link>
         </div>
       </div>
     </footer>

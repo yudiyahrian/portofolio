@@ -12,9 +12,12 @@ export default function NotFound() {
           PAGE NOT FOUND
         </h1>
         <p className="text-slate-500 mb-2">The page you&apos;re looking for doesn&apos;t exist.</p>
-        <div className="font-pixel text-xs text-slate-600 mb-8 animate-pixel-blink">
+        <Link
+          href="/arcade"
+          className="inline-block font-pixel text-xs text-amber-700 dark:text-pixel-yellow hover:underline mb-8 py-2 animate-pixel-blink hover:animate-none focus-visible:animate-none"
+        >
           INSERT COIN TO CONTINUE...
-        </div>
+        </Link>
 
         {/* Pixel art ghost */}
         <div className="font-pixel text-pixel-blue text-center mb-8 leading-loose text-sm" aria-hidden="true">
