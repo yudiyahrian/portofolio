@@ -37,6 +37,7 @@ export default async function ProjectDetailPage({ params }: Props) {
   if (!project) notFound();
 
   const categoryColor = categoryColors[project.category];
+  const hasLinks = Boolean(project.github || project.demo);
   const otherProjects = projects
     .filter((p) => p.slug !== project.slug)
     .slice(0, 3);
@@ -48,7 +49,7 @@ export default async function ProjectDetailPage({ params }: Props) {
         <ScrollReveal>
           <Link
             href="/projects"
-            className="inline-flex items-center gap-2 font-pixel text-[9px] text-slate-400 hover:text-pixel-blue transition-colors mb-8"
+            className="inline-flex items-center gap-2 font-pixel text-[10px] text-slate-400 hover:text-pixel-blue transition-colors mb-8"
           >
             <ArrowLeft size={12} />
             BACK TO PROJECTS
@@ -67,7 +68,7 @@ export default async function ProjectDetailPage({ params }: Props) {
                 }}
               >
                 <span
-                  className="font-pixel text-[8px]"
+                  className="font-pixel text-[10px]"
                   style={{ color: categoryColor }}
                 >
                   {categoryLabels[project.category]}
@@ -78,7 +79,7 @@ export default async function ProjectDetailPage({ params }: Props) {
                 <span>{project.year}</span>
               </div>
               <div
-                className={`px-2 py-0.5 border font-pixel text-[7px] ${
+                className={`px-2 py-0.5 border font-pixel text-[10px] ${
                   project.status === "completed"
                     ? "border-pixel-green text-pixel-green"
                     : "border-pixel-yellow text-pixel-yellow"
@@ -95,30 +96,32 @@ export default async function ProjectDetailPage({ params }: Props) {
               {project.tagline}
             </p>
 
-            <div className="flex flex-wrap gap-3">
-              {project.github && (
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="pixel-btn-secondary flex items-center gap-2 text-[9px]"
-                >
-                  <TbBrandGithub size={12} />
-                  VIEW SOURCE
-                </a>
-              )}
-              {project.demo && (
-                <a
-                  href={project.demo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="pixel-btn-green flex items-center gap-2 text-[9px]"
-                >
-                  <ExternalLink size={12} />
-                  LIVE DEMO
-                </a>
-              )}
-            </div>
+            {hasLinks && (
+              <div className="flex flex-wrap gap-3">
+                {project.github && (
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="pixel-btn-secondary flex items-center gap-2 text-[10px]"
+                  >
+                    <TbBrandGithub size={12} />
+                    VIEW SOURCE
+                  </a>
+                )}
+                {project.demo && (
+                  <a
+                    href={project.demo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="pixel-btn-green flex items-center gap-2 text-[10px]"
+                  >
+                    <ExternalLink size={12} />
+                    LIVE DEMO
+                  </a>
+                )}
+              </div>
+            )}
           </div>
         </ScrollReveal>
 
@@ -167,7 +170,7 @@ export default async function ProjectDetailPage({ params }: Props) {
               <ScrollReveal>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div className="border-l-4 border-pixel-red pl-4">
-                    <h3 className="font-pixel text-[9px] text-pixel-red mb-2">
+                    <h3 className="font-pixel text-[10px] text-pixel-red mb-2">
                       CHALLENGE
                     </h3>
                     <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
@@ -176,7 +179,7 @@ export default async function ProjectDetailPage({ params }: Props) {
                   </div>
                   {project.solution && (
                     <div className="border-l-4 border-pixel-green pl-4">
-                      <h3 className="font-pixel text-[9px] text-pixel-green mb-2">
+                      <h3 className="font-pixel text-[10px] text-pixel-green mb-2">
                         SOLUTION
                       </h3>
                       <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
@@ -220,7 +223,7 @@ export default async function ProjectDetailPage({ params }: Props) {
             {project.achievements && (
               <ScrollReveal delay={0.1}>
                 <div className="pixel-card">
-                  <h3 className="font-pixel text-[9px] text-pixel-blue mb-4">
+                  <h3 className="font-pixel text-[10px] text-pixel-blue mb-4">
                     KEY RESULTS
                   </h3>
                   <ul className="space-y-3">
@@ -243,7 +246,7 @@ export default async function ProjectDetailPage({ params }: Props) {
             {/* Tech Stack */}
             <ScrollReveal delay={0.15}>
               <div className="pixel-card">
-                <h3 className="font-pixel text-[9px] text-pixel-blue mb-4">
+                <h3 className="font-pixel text-[10px] text-pixel-blue mb-4">
                   <Tag size={10} className="inline mr-1" />
                   TECH STACK
                 </h3>
@@ -261,37 +264,39 @@ export default async function ProjectDetailPage({ params }: Props) {
             </ScrollReveal>
 
             {/* Links */}
-            <ScrollReveal delay={0.2}>
-              <div className="pixel-card">
-                <h3 className="font-pixel text-[9px] text-pixel-blue mb-4">
-                  LINKS
-                </h3>
-                <div className="space-y-2">
-                  {project.github && (
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2 text-sm text-slate-500 hover:text-pixel-blue transition-colors"
-                    >
-                      <TbBrandGithub size={14} />
-                      Source Code
-                    </a>
-                  )}
-                  {project.demo && (
-                    <a
-                      href={project.demo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2 text-sm text-slate-500 hover:text-pixel-green transition-colors"
-                    >
-                      <ExternalLink size={14} />
-                      Live Demo
-                    </a>
-                  )}
+            {hasLinks && (
+              <ScrollReveal delay={0.2}>
+                <div className="pixel-card">
+                  <h3 className="font-pixel text-[10px] text-pixel-blue mb-4">
+                    LINKS
+                  </h3>
+                  <div className="space-y-2">
+                    {project.github && (
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-2 text-sm text-slate-500 hover:text-pixel-blue transition-colors"
+                      >
+                        <TbBrandGithub size={14} />
+                        Source Code
+                      </a>
+                    )}
+                    {project.demo && (
+                      <a
+                        href={project.demo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-2 text-sm text-slate-500 hover:text-pixel-green transition-colors"
+                      >
+                        <ExternalLink size={14} />
+                        Live Demo
+                      </a>
+                    )}
+                  </div>
                 </div>
-              </div>
-            </ScrollReveal>
+              </ScrollReveal>
+            )}
           </div>
         </div>
 

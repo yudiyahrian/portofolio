@@ -20,7 +20,7 @@ export default function PixelProgressBar({
       {label && showLabel && (
         <div className="flex justify-between items-center">
           <span className="font-mono text-sm text-dark-700 dark:text-slate-300">{label}</span>
-          <span className="font-pixel text-[9px]" style={{ color }}>
+          <span className="font-pixel text-[10px]" style={{ color }}>
             {value}%
           </span>
         </div>

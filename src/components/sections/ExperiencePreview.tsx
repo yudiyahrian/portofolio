@@ -55,13 +55,13 @@ export default function ExperiencePreview() {
                         </div>
                       </div>
                       <div className="text-right">
-                        <div className="font-pixel text-[8px] text-slate-500 dark:text-slate-400 mb-1">
+                        <div className="font-pixel text-[10px] text-slate-500 dark:text-slate-400 mb-1">
                           {exp.period}
                         </div>
                         {exp.current && (
                           <div className="inline-flex items-center gap-1 bg-green-900/30 border border-pixel-green px-2 py-0.5">
                             <div className="w-1.5 h-1.5 bg-pixel-green animate-pixel-blink" />
-                            <span className="font-pixel text-[7px] text-pixel-green">CURRENT</span>
+                            <span className="font-pixel text-[10px] text-pixel-green">CURRENT</span>
                           </div>
                         )}
                       </div>

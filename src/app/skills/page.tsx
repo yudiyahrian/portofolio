@@ -46,7 +46,7 @@ export default function SkillsPage() {
                       <Icon size={20} style={{ color: cat.color }} aria-hidden="true" />
                     </div>
                   </div>
-                  <div className="font-pixel text-[9px] text-dark-900 dark:text-white mb-1">
+                  <div className="font-pixel text-[10px] text-dark-900 dark:text-white mb-1">
                     {cat.label}
                   </div>
                   <div className="font-pixel text-sm" style={{ color: cat.color }}>
@@ -94,7 +94,7 @@ export default function SkillsPage() {
                             <span className="font-mono text-sm font-medium text-dark-900 dark:text-white">
                               {skill.name}
                             </span>
-                            <span className="font-pixel text-[8px]" style={{ color: skill.color }}>
+                            <span className="font-pixel text-[10px]" style={{ color: skill.color }}>
                               {skill.level}%
                             </span>
                           </div>

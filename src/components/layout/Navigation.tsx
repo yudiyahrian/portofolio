@@ -46,7 +46,7 @@ export default function Navigation() {
           aria-label="Main navigation"
         >
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2 group" aria-label="Yudiya Portfolio - Home">
+          <Link href="/" className="flex items-center gap-2 group" aria-label="yudiya.my.id - Home">
             <div className="w-8 h-8 bg-pixel-blue border-2 border-blue-400 flex items-center justify-center relative overflow-hidden group-hover:animate-pixel-float">
               <YaIcon size={22} className="text-white" />
               <div className="absolute inset-0 bg-linear-to-br from-white/20 to-transparent" />
@@ -68,7 +68,7 @@ export default function Navigation() {
                   prefetch={false}
                   role="menuitem"
                   className={[
-                    "flex items-center gap-1.5 font-pixel text-[9px] px-2 py-2 transition-all duration-100 relative group",
+                    "flex items-center gap-1 font-pixel text-[10px] px-1.5 py-2 transition-all duration-100 relative group",
                     isActive
                       ? "text-pixel-blue"
                       : "text-dark-600 dark:text-slate-400 hover:text-dark-900 dark:hover:text-white"
@@ -116,7 +116,7 @@ export default function Navigation() {
             )}
             </div>
 
-            <a href="/resume" className="hidden sm:flex pixel-btn-primary items-center gap-1.5 text-[8px]">
+            <a href="/resume" className="hidden sm:flex pixel-btn-primary items-center gap-1.5 text-[10px]">
               <Download size={10} />
               RESUME
             </a>
@@ -159,7 +159,7 @@ export default function Navigation() {
                 <div className="w-3 h-3 bg-pixel-red border border-red-700" />
                 <div className="w-3 h-3 bg-pixel-yellow border border-yellow-700" />
                 <div className="w-3 h-3 bg-pixel-green border border-green-700" />
-                <div className="ml-2 font-pixel text-[8px] text-slate-500">SELECT_SCREEN.EXE</div>
+                <div className="ml-2 font-pixel text-[10px] text-slate-500">SELECT_SCREEN.EXE</div>
               </div>
 
               <nav className="flex-1 overflow-y-auto p-4">
@@ -189,7 +189,7 @@ export default function Navigation() {
               </nav>
 
               <div className="p-4 border-t-3 border-dark-700 space-y-3">
-                <a href="/resume" className="pixel-btn-primary flex items-center justify-center gap-2 w-full text-[9px]">
+                <a href="/resume" className="pixel-btn-primary flex items-center justify-center gap-2 w-full text-[10px]">
                   <Download size={12} />DOWNLOAD RESUME
                 </a>
                 <div className="flex justify-center gap-4">
@@ -204,7 +204,7 @@ export default function Navigation() {
                     </a>
                   ))}
                 </div>
-                <div className="font-pixel text-[7px] text-dark-600 text-center">
+                <div className="font-pixel text-[10px] text-dark-600 text-center">
                   © {new Date().getFullYear()} YUDIYA AHRIAN
                 </div>
               </div>

@@ -214,7 +214,7 @@ export default function ContactPage() {
               >
                 <div className="flex items-center gap-3 mb-3">
                   <div className="w-3 h-3 bg-pixel-green animate-pixel-blink" />
-                  <span className="font-pixel text-[9px] text-pixel-green">
+                  <span className="font-pixel text-[10px] text-pixel-green">
                     CURRENTLY AVAILABLE
                   </span>
                 </div>
@@ -237,7 +237,7 @@ export default function ContactPage() {
                     <Mail size={16} />
                   </div>
                   <div>
-                    <p className="font-pixel text-[8px] text-slate-400 mb-0.5">EMAIL</p>
+                    <p className="font-pixel text-[10px] text-slate-400 mb-0.5">EMAIL</p>
                     <p className="text-sm text-dark-900 dark:text-white font-mono">
                       {siteConfig.email}
                     </p>
@@ -250,7 +250,7 @@ export default function ContactPage() {
                     <MapPin size={16} />
                   </div>
                   <div>
-                    <p className="font-pixel text-[8px] text-slate-400 mb-0.5">LOCATION</p>
+                    <p className="font-pixel text-[10px] text-slate-400 mb-0.5">LOCATION</p>
                     <p className="text-sm text-dark-900 dark:text-white">{siteConfig.location}</p>
                     <p className="text-xs text-slate-400">Open to remote worldwide</p>
                   </div>
@@ -259,7 +259,7 @@ export default function ContactPage() {
 
               {/* Social links */}
               <div>
-                <p className="font-pixel text-[9px] text-slate-400 mb-3">FIND ME ON</p>
+                <p className="font-pixel text-[10px] text-slate-400 mb-3">FIND ME ON</p>
                 <div className="flex gap-3">
                   {[
                     { icon: TbBrandGithub, href: siteConfig.social.github, label: "GitHub" },
@@ -287,7 +287,7 @@ export default function ContactPage() {
                   <div className="retro-window-btn bg-pixel-red border border-red-700" />
                   <div className="retro-window-btn bg-pixel-yellow border border-yellow-700" />
                   <div className="retro-window-btn bg-pixel-green border border-green-700" />
-                  <span className="ml-2 font-pixel text-[7px] text-slate-400">STATUS.SYS</span>
+                  <span className="ml-2 font-pixel text-[10px] text-slate-400">STATUS.SYS</span>
                 </div>
                 <div className="bg-dark-900 p-4 font-mono text-xs space-y-1">
                   <p>
@@ -406,7 +406,7 @@ export default function ContactPage() {
                       <div>
                         <label
                           htmlFor="name"
-                          className="block font-pixel text-[8px] text-slate-400 mb-2"
+                          className="block font-pixel text-[10px] text-slate-400 mb-2"
                         >
                           NAME *
                         </label>
@@ -445,7 +445,7 @@ export default function ContactPage() {
                       <div>
                         <label
                           htmlFor="email"
-                          className="block font-pixel text-[8px] text-slate-400 mb-2"
+                          className="block font-pixel text-[10px] text-slate-400 mb-2"
                         >
                           EMAIL *
                         </label>
@@ -484,7 +484,7 @@ export default function ContactPage() {
                       <div>
                         <label
                           htmlFor="subject"
-                          className="block font-pixel text-[8px] text-slate-400 mb-2"
+                          className="block font-pixel text-[10px] text-slate-400 mb-2"
                         >
                           SUBJECT *
                         </label>
@@ -525,7 +525,7 @@ export default function ContactPage() {
                       <div>
                         <label
                           htmlFor="message"
-                          className="block font-pixel text-[8px] text-slate-400 mb-2"
+                          className="block font-pixel text-[10px] text-slate-400 mb-2"
                         >
                           MESSAGE *
                         </label>

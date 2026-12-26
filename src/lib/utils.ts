@@ -11,6 +11,8 @@ export function formatDate(dateString: string): string {
     year: "numeric",
     month: "long",
     day: "numeric",
+    // The dates have no time, so show the same day in every country
+    timeZone: "UTC",
   });
 }
 

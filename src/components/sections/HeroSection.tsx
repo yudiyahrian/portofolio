@@ -34,7 +34,7 @@ export default function HeroSection() {
           <div className="mb-6">
             <div className="inline-flex items-center gap-2 border-2 border-pixel-green bg-green-950/30 px-3 py-1.5">
               <div className="w-2 h-2 bg-pixel-green animate-pixel-blink" />
-              <span className="font-pixel text-[8px] text-pixel-green">
+              <span className="font-pixel text-[10px] text-pixel-green">
                 AVAILABLE FOR HIRE
               </span>
             </div>
@@ -130,7 +130,7 @@ export default function HeroSection() {
 
           {/* Tech stack strip */}
           <div className="mt-12">
-            <p className="font-pixel text-[8px] text-slate-500 dark:text-slate-400 mb-3">
+            <p className="font-pixel text-[10px] text-slate-500 dark:text-slate-400 mb-3">
               TECH STACK
             </p>
             <div className="flex flex-wrap gap-2">
@@ -166,7 +166,7 @@ export default function HeroSection() {
             <div className="w-48 h-48 border-3 border-dark-600 dark:border-dark-500 bg-dark-800/50 relative overflow-hidden">
               <div className="absolute inset-0 bg-pixel-grid opacity-30" />
               <div className="absolute inset-0 flex items-center justify-center">
-                <div className="font-pixel text-[8px] text-pixel-cyan text-center leading-loose">
+                <div className="font-pixel text-[10px] text-pixel-cyan text-center leading-loose">
                   <div>░░▓▓▓▓░░</div>
                   <div>░▓░░░░▓░</div>
                   <div>░▓▓░▓▓▓░</div>
@@ -179,12 +179,12 @@ export default function HeroSection() {
               </div>
             </div>
             <div className="absolute -top-3 -right-3 bg-pixel-cyan border-2 border-cyan-600 px-2 py-1">
-              <span className="font-pixel text-[7px] text-dark-900">
+              <span className="font-pixel text-[10px] text-dark-900">
                 FLUTTER
               </span>
             </div>
             <div className="absolute -bottom-3 -left-3 bg-pixel-blue border-2 border-blue-700 px-2 py-1">
-              <span className="font-pixel text-[7px] text-white">
+              <span className="font-pixel text-[10px] text-white">
                 FULLSTACK
               </span>
             </div>
@@ -198,7 +198,7 @@ export default function HeroSection() {
 
         aria-hidden="true"
       >
-        <span className="font-pixel text-[7px] text-slate-500 dark:text-slate-400">SCROLL</span>
+        <span className="font-pixel text-[10px] text-slate-500 dark:text-slate-400">SCROLL</span>
         <div className="w-4 h-6 border-2 border-slate-600 flex items-start justify-center pt-1">
           <div className="w-1 h-2 bg-pixel-blue" />
         </div>

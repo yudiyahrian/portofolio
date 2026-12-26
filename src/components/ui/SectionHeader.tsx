@@ -23,7 +23,7 @@ export default function SectionHeader({
       {accent && (
         <div className="flex items-center gap-2 mb-4" style={{ justifyContent: centered ? "center" : "flex-start" }}>
           <div className="w-2 h-2 bg-pixel-blue animate-pixel-blink" aria-hidden="true" />
-          <span className="font-pixel text-[9px] text-blue-600 dark:text-blue-400 uppercase tracking-wider">
+          <span className="font-pixel text-[10px] text-blue-600 dark:text-blue-400 uppercase tracking-wider">
             {accent}
           </span>
         </div>

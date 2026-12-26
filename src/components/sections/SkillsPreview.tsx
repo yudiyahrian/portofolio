@@ -59,12 +59,12 @@ export default function SkillsPreview() {
                   >
                     <Icon size={18} style={{ color: cat.color }} aria-hidden="true" />
                   </div>
-                  <h3 className="font-pixel text-[9px] text-dark-900 dark:text-white mb-1">
+                  <h3 className="font-pixel text-[10px] text-dark-900 dark:text-white mb-1">
                     {cat.label}
                   </h3>
                   <div className="flex items-center gap-2">
                     <span className="text-xs text-slate-500 dark:text-slate-400">{count} skills</span>
-                    <span className="font-pixel text-[7px]" style={{ color: cat.color }}>
+                    <span className="font-pixel text-[10px]" style={{ color: cat.color }}>
                       ~{avgLevel}%
                     </span>
                   </div>

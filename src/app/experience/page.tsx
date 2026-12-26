@@ -88,7 +88,7 @@ export default function ExperiencePage() {
                       {exp.current && (
                         <div className="shrink-0 inline-flex items-center gap-1.5 bg-green-950/40 border-2 border-pixel-green px-2.5 py-1.5">
                           <div className="w-2 h-2 bg-pixel-green animate-pixel-blink" />
-                          <span className="font-pixel text-[8px] text-pixel-green">CURRENT</span>
+                          <span className="font-pixel text-[10px] text-pixel-green">CURRENT</span>
                         </div>
                       )}
                     </div>
@@ -100,7 +100,7 @@ export default function ExperiencePage() {
 
                     {/* Achievements */}
                     <div className="mb-4">
-                      <h3 className="font-pixel text-[9px] text-slate-400 mb-2">KEY ACHIEVEMENTS</h3>
+                      <h3 className="font-pixel text-[10px] text-slate-400 mb-2">KEY ACHIEVEMENTS</h3>
                       <ul className="space-y-2" role="list">
                         {exp.achievements.map((achievement, ai) => (
                           <li key={ai} className="flex items-start gap-2 text-sm text-slate-600 dark:text-slate-400">

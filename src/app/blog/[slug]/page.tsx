@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Clock, Eye, Tag, Calendar } from "lucide-react";
+import { ArrowLeft, Clock, Tag, Calendar } from "lucide-react";
 import { blogPosts, getPostBySlug, getRelatedPosts } from "@/data/blog";
 import { formatDate } from "@/lib/utils";
 import ScrollReveal from "@/components/ui/ScrollReveal";
@@ -82,7 +82,7 @@ export default async function BlogDetailPage({ params }: Props) {
           <ScrollReveal>
             <Link
               href="/blog"
-              className="inline-flex items-center gap-2 font-pixel text-[9px] text-slate-400 hover:text-pixel-blue transition-colors mb-8"
+              className="inline-flex items-center gap-2 font-pixel text-[10px] text-slate-400 hover:text-pixel-blue transition-colors mb-8"
             >
               <ArrowLeft size={12} />
               BACK TO BLOG
@@ -94,7 +94,7 @@ export default async function BlogDetailPage({ params }: Props) {
             <div className="mb-6">
               <div className="flex flex-wrap items-center gap-3 mb-4">
                 <span
-                  className="font-pixel text-[8px] px-2 py-1 border"
+                  className="font-pixel text-[10px] px-2 py-1 border"
                   style={{
                     color: categoryColors[post.category],
                     borderColor: categoryColors[post.category],
@@ -106,12 +106,6 @@ export default async function BlogDetailPage({ params }: Props) {
                   <Clock size={10} />
                   {post.readingTime} min read
                 </span>
-                {post.views && (
-                  <span className="flex items-center gap-1 text-xs text-slate-400">
-                    <Eye size={10} />
-                    {post.views.toLocaleString()} views
-                  </span>
-                )}
                 <span className="flex items-center gap-1 text-xs text-slate-400">
                   <Calendar size={10} />
                   {formatDate(post.publishedAt)}
@@ -158,7 +152,7 @@ export default async function BlogDetailPage({ params }: Props) {
                 {post.tags.map((tag) => (
                   <Link
                     key={tag}
-                    href={`/blog?tag=${tag}`}
+                    href={`/blog?tag=${encodeURIComponent(tag)}#posts`}
                     className="text-xs font-mono text-slate-500 border border-dark-300 dark:border-dark-600 px-2 py-0.5 hover:border-pixel-blue hover:text-pixel-blue transition-colors"
                   >
                     #{tag}
@@ -206,7 +200,7 @@ export default async function BlogDetailPage({ params }: Props) {
                           sizes="(max-width: 768px) 100vw, 33vw"
                         />
                       </div>
-                      <h3 className="font-pixel text-[9px] text-dark-900 dark:text-white group-hover:text-pixel-blue transition-colors leading-relaxed line-clamp-2">
+                      <h3 className="font-pixel text-[10px] text-dark-900 dark:text-white group-hover:text-pixel-blue transition-colors leading-relaxed">
                         {rp.title}
                       </h3>
                       <p className="text-xs text-slate-400 mt-1 flex items-center gap-1">

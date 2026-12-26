@@ -75,7 +75,6 @@ export interface BlogPost {
   tags: string[];
   category: BlogCategory;
   featured: boolean;
-  views?: number;
 }
 
 export type BlogCategory =

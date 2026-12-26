@@ -79,7 +79,7 @@ export default function AboutPage() {
           <ScrollReveal>
             <div className="flex items-center gap-2 mb-4">
               <div className="w-2 h-2 bg-pixel-blue animate-pixel-blink" />
-              <span className="font-pixel text-[9px] text-pixel-blue">
+              <span className="font-pixel text-[10px] text-pixel-blue">
                 // ABOUT_ME.EXE
               </span>
             </div>
@@ -163,7 +163,7 @@ export default function AboutPage() {
                 <div className="absolute -top-3 -left-3 w-6 h-6 bg-pixel-blue" />
                 <div className="absolute -bottom-3 -right-3 w-6 h-6 bg-pixel-blue" />
                 <div className="absolute -bottom-4 left-4 bg-dark-900 border-2 border-pixel-yellow px-3 py-1.5">
-                  <span className="font-pixel text-[8px] text-pixel-yellow">
+                  <span className="font-pixel text-[10px] text-pixel-yellow">
                     2+ YRS EXP <Star color="yellow"></Star>
                   </span>
                 </div>
@@ -282,7 +282,7 @@ export default function AboutPage() {
                     />
                   </div>
                   <div>
-                    <h3 className="font-pixel text-[8px] text-dark-900 dark:text-white mb-1 leading-relaxed">
+                    <h3 className="font-pixel text-[10px] text-dark-900 dark:text-white mb-1 leading-relaxed">
                       {achievement.title}
                     </h3>
                     <p className="text-slate-500 text-xs leading-relaxed">
@@ -295,7 +295,7 @@ export default function AboutPage() {
                     style={{ borderColor: `${achievement.color}30` }}
                   >
                     <span
-                      className="font-pixel text-[7px]"
+                      className="font-pixel text-[10px]"
                       style={{ color: achievement.color }}
                     >
                       ✓ UNLOCKED

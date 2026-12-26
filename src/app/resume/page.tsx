@@ -22,7 +22,7 @@ export default function ResumePage() {
             <div>
               <div className="flex items-center gap-2 mb-2">
                 <div className="w-2 h-2 bg-pixel-blue animate-pixel-blink" />
-                <span className="font-pixel text-[9px] text-pixel-blue">
+                <span className="font-pixel text-[10px] text-pixel-blue">
                   // RESUME.PDF
                 </span>
               </div>
@@ -50,7 +50,7 @@ export default function ResumePage() {
               <div className="retro-window-btn bg-pixel-red border border-red-700" />
               <div className="retro-window-btn bg-pixel-yellow border border-yellow-700" />
               <div className="retro-window-btn bg-pixel-green border border-green-700" />
-              <span className="ml-3 font-pixel text-[8px] text-slate-400">
+              <span className="ml-3 font-pixel text-[10px] text-slate-400">
                 YUDIYA_AHRIAN_RESUME.EXE
               </span>
             </div>

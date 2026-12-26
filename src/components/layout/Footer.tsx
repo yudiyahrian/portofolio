@@ -33,7 +33,7 @@ export default function Footer() {
             {siteConfig.openToWork && (
               <div className="mt-3 inline-flex items-center gap-2 px-3 py-1.5 bg-green-900/30 border-2 border-pixel-green">
                 <div className="w-2 h-2 bg-pixel-green animate-pixel-blink" />
-                <span className="font-pixel text-[8px] text-pixel-green">
+                <span className="font-pixel text-[10px] text-pixel-green">
                   OPEN TO WORK
                 </span>
               </div>
@@ -42,7 +42,7 @@ export default function Footer() {
 
           {/* Navigation */}
           <div>
-            <h2 className="font-pixel text-[9px] text-slate-300 mb-4">
+            <h2 className="font-pixel text-[10px] text-slate-300 mb-4">
               NAVIGATION
             </h2>
             <nav aria-label="Footer navigation">
@@ -66,7 +66,7 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h2 className="font-pixel text-[9px] text-slate-300 mb-4">
+            <h2 className="font-pixel text-[10px] text-slate-300 mb-4">
               CONNECT
             </h2>
             <div className="space-y-3">
@@ -102,8 +102,8 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-8 pt-6 border-t border-dark-700 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="font-pixel text-[7px] text-slate-400 text-center sm:text-left">
+        <div className="mt-8 pt-6 border-t border-dark-700 flex flex-col lg:flex-row items-center justify-between gap-4">
+          <p className="font-pixel text-[10px] text-slate-400 text-center lg:text-left leading-relaxed">
             © {currentYear} MUHAMAD YUDIYA AHRIAN. ALL RIGHTS RESERVED.
           </p>
           <Link

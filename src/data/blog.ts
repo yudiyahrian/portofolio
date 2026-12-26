@@ -1,6 +1,7 @@
 import { BlogPost } from "@/types";
+import { getReadingTime } from "@/lib/utils";
 
-export const blogPosts: BlogPost[] = [
+const posts: Omit<BlogPost, "readingTime">[] = [
   {
     id: "1",
     slug: "flutter-clean-architecture-guide",
@@ -9,8 +10,6 @@ export const blogPosts: BlogPost[] = [
     excerpt:
       "After implementing clean architecture across multiple production Flutter apps, here's the practical folder structure, patterns, and mistakes to avoid that nobody tells you about.",
     content: `
-# Flutter Clean Architecture: The Guide I Wish I Had When Starting Out
-
 Clean architecture in Flutter gets talked about a lot. Most articles show you the theory. This one shows you what it actually looks like in a production app.
 
 ## Why Clean Architecture?
@@ -69,7 +68,7 @@ The key rule: **dependencies only point inward**. Presentation depends on domain
 
 ## The Domain Layer — The Heart
 
-The domain layer is pure Dart — no Flutter, no packages. Just your business rules.
+The domain layer is pure Dart — no Flutter, no HTTP, no database. Just your business rules. The only outside piece is \`Either\`, which comes from the dartz or fpdart package.
 
 \`\`\`dart
 // domain/entities/user.dart
@@ -188,6 +187,8 @@ class AuthRepositoryImpl implements AuthRepository {
       return Left(ServerFailure(message: e.message));
     }
   }
+
+  // logout() and getCurrentUser() follow the same pattern
 }
 \`\`\`
 
@@ -254,9 +255,18 @@ Future<void> init() async {
   sl.registerLazySingleton<AuthRemoteDataSource>(
     () => AuthRemoteDataSourceImpl(client: sl()),
   );
+  sl.registerLazySingleton<AuthLocalDataSource>(
+    () => AuthLocalDataSourceImpl(prefs: sl()),
+  );
+
+  // Core
+  sl.registerLazySingleton<NetworkInfo>(() => NetworkInfoImpl(sl()));
 
   // External
+  final prefs = await SharedPreferences.getInstance();
+  sl.registerLazySingleton(() => prefs);
   sl.registerLazySingleton(() => http.Client());
+  sl.registerLazySingleton(() => Connectivity());
 }
 \`\`\`
 
@@ -266,22 +276,18 @@ This setup takes a bit more upfront work, but every project I've maintained with
       "https://images.unsplash.com/photo-1551650975-87deedd944c3?w=1200&q=80",
     author: "Yudiya Ahrian",
     publishedAt: "2025-03-10",
-    readingTime: 11,
     tags: ["Flutter", "Dart", "Clean Architecture", "BLoC", "Mobile"],
     category: "deep-dive",
     featured: true,
-    views: 3240,
   },
   {
     id: "2",
     slug: "nextjs-laravel-fullstack-setup",
     title: "My Go-To Next.js + Laravel Fullstack Setup in 2025",
     excerpt:
-      "The exact project structure, API conventions, auth setup, and deployment workflow I use when starting every Next.js frontend with a Laravel backend — battle-tested across 3 production projects.",
+      "The exact project structure, API conventions, and auth setup I use for a Next.js frontend with a Laravel backend — the same stack behind Quilla, the HR platform I built at PT Light Code Digital.",
     content: `
-# My Go-To Next.js + Laravel Fullstack Setup in 2025
-
-After using Next.js and Laravel together on three production projects — Quilla, Audify, and the Counseling Web App — I've settled on a setup that works really well. Here it is.
+After building Quilla, an HR platform with a Next.js frontend and a Laravel API, I've settled on a setup that works really well. Here it is.
 
 ## Why Next.js + Laravel?
 
@@ -382,7 +388,15 @@ I build a typed API client that wraps fetch and handles auth tokens:
 
 \`\`\`typescript
 // src/lib/api.ts
+import type { User, Employee, CreateEmployeeData } from '@/types';
+
 const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:8000/api/v1';
+
+export class ApiError extends Error {
+  constructor(public status: number, message: string) {
+    super(message);
+  }
+}
 
 async function apiFetch<T>(
   endpoint: string,
@@ -460,17 +474,15 @@ FRONTEND_URL=http://localhost:3000
 SANCTUM_STATEFUL_DOMAINS=localhost:3000
 \`\`\`
 
-This setup has served me well across multiple projects. The typed API client catches integration bugs at compile time rather than runtime, which alone saves hours of debugging.
+This setup has served me well. The typed API client catches integration bugs at compile time rather than runtime, which alone saves hours of debugging.
     `.trim(),
     coverImage:
       "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200&q=80",
     author: "Yudiya Ahrian",
     publishedAt: "2025-01-22",
-    readingTime: 9,
     tags: ["Next.js", "Laravel", "TypeScript", "Fullstack", "API"],
     category: "tutorial",
     featured: true,
-    views: 2180,
   },
   {
     id: "3",
@@ -479,8 +491,6 @@ This setup has served me well across multiple projects. The typed API client cat
     excerpt:
       "I've shipped Flutter apps with all three. Here's an honest breakdown of when each state management solution shines and when it becomes a burden.",
     content: `
-# BLoC vs Riverpod vs Provider: Which Should You Use in 2025?
-
 After using all three across different projects, here's my honest take.
 
 ## Provider — Simple But Limited
@@ -520,7 +530,9 @@ class IncrementPressed extends CounterEvent {}
 class DecrementPressed extends CounterEvent {}
 
 // States
-abstract class CounterState {}
+abstract class CounterState {
+  const CounterState();
+}
 class CounterInitial extends CounterState { final int count = 0; }
 class CounterUpdated extends CounterState {
   final int count;
@@ -530,13 +542,12 @@ class CounterUpdated extends CounterState {
 // BLoC
 class CounterBloc extends Bloc<CounterEvent, CounterState> {
   CounterBloc() : super(CounterInitial()) {
-    on<IncrementPressed>((event, emit) {
-      final current = state is CounterUpdated
-          ? (state as CounterUpdated).count
-          : 0;
-      emit(CounterUpdated(current + 1));
-    });
+    on<IncrementPressed>((event, emit) => emit(CounterUpdated(_count + 1)));
+    on<DecrementPressed>((event, emit) => emit(CounterUpdated(_count - 1)));
   }
+
+  int get _count =>
+      state is CounterUpdated ? (state as CounterUpdated).count : 0;
 }
 \`\`\`
 
@@ -548,12 +559,12 @@ Riverpod is Provider's spiritual successor. It fixes Provider's dependency injec
 
 \`\`\`dart
 // Define a provider
-final counterProvider = StateNotifierProvider<CounterNotifier, int>((ref) {
-  return CounterNotifier();
-});
+final counterProvider =
+    NotifierProvider<CounterNotifier, int>(CounterNotifier.new);
 
-class CounterNotifier extends StateNotifier<int> {
-  CounterNotifier() : super(0);
+class CounterNotifier extends Notifier<int> {
+  @override
+  int build() => 0;
 
   void increment() => state++;
   void decrement() => state--;
@@ -590,11 +601,9 @@ For personal projects or quick MVPs, **Riverpod** is excellent. It's less boiler
       "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=1200&q=80",
     author: "Yudiya Ahrian",
     publishedAt: "2024-11-05",
-    readingTime: 8,
     tags: ["Flutter", "Dart", "State Management", "BLoC", "Riverpod"],
     category: "opinion",
     featured: true,
-    views: 4120,
   },
   {
     id: "4",
@@ -603,8 +612,6 @@ For personal projects or quick MVPs, **Riverpod** is excellent. It's less boiler
     excerpt:
       "How I added real-time content broadcasting to Media Center using Socket.io, and the connection management patterns that made it production-reliable.",
     content: `
-# Building Real-Time Features with Socket.io and Next.js
-
 When building Media Center at PT Light Code Digital, we needed content updates to appear on remote screens instantly — no polling, no manual refresh. Here's how I set up Socket.io with Next.js.
 
 ## Server Setup
@@ -727,6 +734,10 @@ export function useSocket({ channelId, onContentUpdate }: UseSocketOptions) {
 
 \`\`\`typescript
 // components/AdminDashboard.tsx
+'use client';
+
+import { useSocket } from '@/hooks/useSocket';
+
 export function AdminDashboard({ channelId }: { channelId: string }) {
   const { connected, broadcastContent } = useSocket({ channelId });
 
@@ -747,6 +758,11 @@ export function AdminDashboard({ channelId }: { channelId: string }) {
 
 \`\`\`typescript
 // components/DisplayScreen.tsx
+'use client';
+
+import { useState } from 'react';
+import { useSocket } from '@/hooks/useSocket';
+
 export function DisplayScreen({ channelId }: { channelId: string }) {
   const [content, setContent] = useState<Content | null>(null);
 
@@ -786,11 +802,9 @@ This single line prevented 80% of the "screen not updating" bug reports after we
       "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1200&q=80",
     author: "Yudiya Ahrian",
     publishedAt: "2025-05-14",
-    readingTime: 10,
     tags: ["Next.js", "Socket.io", "TypeScript", "Real-Time", "WebSockets"],
     category: "tutorial",
     featured: false,
-    views: 1560,
   },
   {
     id: "5",
@@ -798,10 +812,8 @@ This single line prevented 80% of the "screen not updating" bug reports after we
     title:
       "Prisma + Next.js: Database Patterns That Actually Work in Production",
     excerpt:
-      "The Prisma setup, query patterns, and migration workflow I used when building Breadit — and what I'd do differently now.",
+      "The Prisma schema, client setup, and query patterns I used when building Breadit — and what I'd do differently now.",
     content: `
-# Prisma + Next.js: Database Patterns That Actually Work in Production
-
 When I built Breadit, my Reddit-clone social media project, I used Prisma ORM with MySQL and Next.js API routes. Here's what I learned.
 
 ## Schema Design
@@ -868,6 +880,8 @@ model Comment {
   @@index([authorId])
   @@index([postId])
 }
+
+// Community, CommunityMember and Vote follow the same pattern
 \`\`\`
 
 ## Singleton Prisma Client
@@ -898,8 +912,9 @@ if (process.env.NODE_ENV !== 'production') {
 \`\`\`typescript
 // app/api/posts/route.ts
 import { NextResponse } from 'next/server';
-import { prisma } from '@/lib/prisma';
 import { getServerSession } from 'next-auth';
+import { authOptions } from '@/lib/auth';
+import { prisma } from '@/lib/prisma';
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
@@ -927,7 +942,8 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
-  const session = await getServerSession();
+  // The session callback in authOptions adds the user's id
+  const session = await getServerSession(authOptions);
   if (!session?.user) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
@@ -957,11 +973,9 @@ Also — always use cursor-based pagination instead of offset-based. Offset pagi
       "https://images.unsplash.com/photo-1544383835-bda2bc66a55d?w=1200&q=80",
     author: "Yudiya Ahrian",
     publishedAt: "2024-07-30",
-    readingTime: 9,
     tags: ["Next.js", "Prisma", "MySQL", "TypeScript", "Database"],
     category: "tutorial",
     featured: false,
-    views: 1890,
   },
   {
     id: "6",
@@ -970,8 +984,6 @@ Also — always use cursor-based pagination instead of offset-based. Offset pagi
     excerpt:
       "After integrating Firebase into multiple Flutter apps across internships and personal projects, these are the patterns I reach for every single time.",
     content: `
-# Firebase + Flutter: 5 Patterns I Use in Every Project
-
 Firebase and Flutter work together beautifully. But there are patterns that separate maintainable code from spaghetti. Here are the five I use consistently.
 
 ## 1. Abstract Firebase Behind a Repository
@@ -1007,6 +1019,12 @@ class FirebaseAuthRepository implements AuthRepository {
   }
 
   @override
+  Future<Either<Failure, void>> signOut() async {
+    await _auth.signOut();
+    return const Right(null);
+  }
+
+  @override
   Stream<UserEntity?> get authStateChanges {
     return _auth.authStateChanges().map(
       (user) => user != null ? UserEntity.fromFirebase(user) : null,
@@ -1021,9 +1039,17 @@ class FirebaseAuthRepository implements AuthRepository {
 class BookRepository {
   final FirebaseFirestore _db = FirebaseFirestore.instance;
   DocumentSnapshot? _lastDocument;
+  String? _genre;
   static const int _pageSize = 10;
 
-  Stream<List<Book>> getBooks({String? genre}) {
+  // Each call returns the next page
+  Stream<List<Book>> getBooks({String? genre, bool refresh = false}) {
+    // A new genre or a refresh starts again at the first page
+    if (refresh || genre != _genre) {
+      _genre = genre;
+      _lastDocument = null;
+    }
+
     Query query = _db.collection('books').orderBy('title').limit(_pageSize);
 
     if (genre != null) {
@@ -1130,13 +1156,16 @@ These five patterns have saved me from subtle bugs and messy refactors across ev
       "https://images.unsplash.com/photo-1512314889357-e157c22f938d?w=1200&q=80",
     author: "Yudiya Ahrian",
     publishedAt: "2024-04-18",
-    readingTime: 8,
     tags: ["Flutter", "Firebase", "Dart", "Mobile", "Firestore"],
     category: "tips",
     featured: false,
-    views: 2340,
   },
 ];
+
+export const blogPosts: BlogPost[] = posts.map((post) => ({
+  ...post,
+  readingTime: getReadingTime(post.content),
+}));
 
 export const getFeaturedPosts = () => blogPosts.filter((p) => p.featured);
 export const getPostBySlug = (slug: string) =>

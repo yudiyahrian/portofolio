@@ -11,7 +11,7 @@ export default function NotFound() {
         <h1 className="font-pixel text-lg text-dark-900 dark:text-white mb-2 leading-relaxed">
           PAGE NOT FOUND
         </h1>
-        <p className="text-slate-500 mb-2">The page you&apos;re looking for doesn&apos;t exist.</p>
+        <p className="text-slate-600 dark:text-slate-400 mb-2">The page you&apos;re looking for doesn&apos;t exist.</p>
         <Link
           href="/arcade"
           className="inline-block font-pixel text-xs text-amber-700 dark:text-pixel-yellow hover:underline mb-8 py-2 animate-pixel-blink hover:animate-none focus-visible:animate-none"

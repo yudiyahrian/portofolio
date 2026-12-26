@@ -37,7 +37,7 @@ export default function ContactCTA() {
           <div className="relative z-10">
             <div className="flex items-center justify-center gap-2 mb-4">
               <div className="w-2 h-2 bg-pixel-blue animate-pixel-blink" />
-              <span className="font-pixel text-[9px] text-blue-600 dark:text-blue-400">
+              <span className="font-pixel text-[10px] text-blue-600 dark:text-blue-400">
                 // LET&apos;S BUILD TOGETHER
               </span>
             </div>
@@ -62,7 +62,7 @@ export default function ContactCTA() {
               </Link>
               <a
                 href={`mailto:${siteConfig.email}`}
-                className="pixel-btn-secondary flex items-center gap-2"
+                className="pixel-btn-secondary flex items-center gap-2 max-xs:font-body max-xs:text-sm"
               >
                 {siteConfig.email}
                 <ArrowRight size={12} />

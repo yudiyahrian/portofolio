@@ -37,7 +37,7 @@ export default function AchievementsSection() {
                   />
                 </div>
                 <div>
-                  <h3 className="font-pixel text-[8px] text-dark-900 dark:text-white mb-1 leading-relaxed">
+                  <h3 className="font-pixel text-[10px] text-dark-900 dark:text-white mb-1 leading-relaxed">
                     {achievement.title}
                   </h3>
                   <p className="text-slate-500 dark:text-slate-400 text-xs leading-relaxed">
@@ -49,7 +49,7 @@ export default function AchievementsSection() {
                     className="w-full py-1 border-t"
                     style={{ borderColor: `${achievement.color}40` }}
                   >
-                    <span className="font-pixel text-[7px] text-slate-600 dark:text-slate-300">
+                    <span className="font-pixel text-[10px] text-slate-600 dark:text-slate-300">
                       ✓ UNLOCKED
                     </span>
                   </div>

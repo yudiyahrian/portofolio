@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
-  keywords: ["Fullstack Engineer", "Flutter Developer", "Next.js", "Go", "Laravel", "AI/RAG", "TypeScript", "Portfolio", "Software Engineer", "Tokyo"],
+  keywords: ["Fullstack Engineer", "Flutter Developer", "Next.js", "Go", "Laravel", "AI/RAG", "TypeScript", "Portfolio", "Software Engineer", "Depok", "Indonesia"],
   authors: [{ name: siteConfig.name, url: siteConfig.url }],
   creator: siteConfig.name,
   // "./" resolves to the address of the page being viewed

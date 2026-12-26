@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Search, Clock, Eye, Tag, ArrowRight } from "lucide-react";
+import { useSearchParams } from "next/navigation";
+import { Search, Clock, Tag, ArrowRight } from "lucide-react";
 import type { BlogPost } from "@/types";
 import { formatDate } from "@/lib/utils";
 import SectionHeader from "@/components/ui/SectionHeader";
@@ -17,13 +18,30 @@ const categoryColors: Record<string, string> = {
   tips: "#EAB308",
 };
 
+const categoryLabel = (category: string) => category.replace("-", " ").toUpperCase();
 
+/** Opens the tag in links like /blog?tag=Flutter. On its own, so that the rest of the page stays static. */
+function TagFromUrl({ onChange }: { onChange: (tag: string | null) => void }) {
+  const tag = useSearchParams().get("tag");
+  useEffect(() => onChange(tag), [tag, onChange]);
+  return null;
+}
 
 export default function BlogList({ posts: blogPosts }: { posts: Omit<BlogPost, "content" | "author">[] }) {
   const allTags = useMemo(() => Array.from(new Set(blogPosts.flatMap((p) => p.tags))).sort(), [blogPosts]);
   const [search, setSearch] = useState("");
   const [activeCategory, setActiveCategory] = useState("all");
   const [activeTag, setActiveTag] = useState<string | null>(null);
+
+  const showTag = useCallback((tag: string | null) => {
+    setActiveTag(tag && allTags.includes(tag) ? tag : null);
+  }, [allTags]);
+
+  // Keeps the address in step, so that a filtered list can be shared
+  const selectTag = (tag: string | null) => {
+    showTag(tag);
+    window.history.replaceState(null, "", tag ? `/blog?tag=${encodeURIComponent(tag)}` : "/blog");
+  };
 
   const filtered = useMemo(() => {
     return blogPosts.filter((post) => {
@@ -44,12 +62,15 @@ export default function BlogList({ posts: blogPosts }: { posts: Omit<BlogPost, "
 
   return (
     <div className="pt-24 pb-20">
+      <Suspense fallback={null}>
+        <TagFromUrl onChange={showTag} />
+      </Suspense>
       <section className="section-container">
         <ScrollReveal>
           <SectionHeader
             as="h1"
             title="BLOG"
-            subtitle="Deep dives, tutorials, and opinions on software engineering and AI."
+            subtitle="Deep dives, tutorials, and opinions on Flutter, Next.js, and Laravel."
             accent="// DEV_BLOG"
           />
         </ScrollReveal>
@@ -72,19 +93,19 @@ export default function BlogList({ posts: blogPosts }: { posts: Omit<BlogPost, "
                     fetchPriority="high"
                   />
                   <div className="absolute top-3 left-3 bg-pixel-blue border-2 border-blue-700 px-2 py-1">
-                    <span className="font-pixel text-[7px] text-white">FEATURED</span>
+                    <span className="font-pixel text-[10px] text-white">FEATURED</span>
                   </div>
                 </div>
                 <div className="p-6 md:p-8 bg-white dark:bg-dark-800 flex flex-col justify-center">
                   <div className="flex items-center gap-2 mb-3">
                     <span
-                      className="font-pixel text-[8px] px-2 py-1 border"
+                      className="font-pixel text-[10px] px-2 py-1 border"
                       style={{
                         color: categoryColors[featured.category],
                         borderColor: categoryColors[featured.category],
                       }}
                     >
-                      {featured.category.toUpperCase()}
+                      {categoryLabel(featured.category)}
                     </span>
                     <span className="text-xs text-slate-400 flex items-center gap-1">
                       <Clock size={10} />
@@ -99,7 +120,7 @@ export default function BlogList({ posts: blogPosts }: { posts: Omit<BlogPost, "
                   </p>
                   <div className="flex items-center justify-between">
                     <span className="text-xs text-slate-400">{formatDate(featured.publishedAt)}</span>
-                    <span className="font-pixel text-[9px] text-pixel-blue flex items-center gap-1">
+                    <span className="font-pixel text-[10px] text-pixel-blue flex items-center gap-1">
                       READ MORE <ArrowRight size={9} />
                     </span>
                   </div>
@@ -110,7 +131,7 @@ export default function BlogList({ posts: blogPosts }: { posts: Omit<BlogPost, "
         )}
 
         {/* Controls */}
-        <div className="flex flex-col gap-4 mb-8">
+        <div id="posts" className="flex flex-col gap-4 mb-8 scroll-mt-24">
           {/* Search */}
           <div className="relative">
             <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" aria-hidden="true" />
@@ -130,24 +151,25 @@ export default function BlogList({ posts: blogPosts }: { posts: Omit<BlogPost, "
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`font-pixel text-[8px] px-3 py-2 border-2 transition-all duration-100 capitalize ${
+                className={`font-pixel text-[10px] px-3 py-2 border-2 transition-all duration-100 capitalize ${
                   activeCategory === cat
                     ? "bg-pixel-blue border-blue-700 text-white"
                     : "border-dark-300 dark:border-dark-600 text-slate-500 hover:border-pixel-blue hover:text-pixel-blue"
                 }`}
                 aria-pressed={activeCategory === cat}
               >
-                {cat === "all" ? "ALL POSTS" : cat.replace("-", " ").toUpperCase()}
+                {cat === "all" ? "ALL POSTS" : categoryLabel(cat)}
               </button>
             ))}
           </div>
 
           {/* Tags */}
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by tag">
             {allTags.map((tag) => (
               <button
                 key={tag}
-                onClick={() => setActiveTag(activeTag === tag ? null : tag)}
+                onClick={() => selectTag(activeTag === tag ? null : tag)}
+                aria-pressed={activeTag === tag}
                 className={`flex items-center gap-1 px-2 py-1 text-xs font-mono border transition-all ${
                   activeTag === tag
                     ? "border-pixel-blue text-pixel-blue bg-blue-950/30"
@@ -163,7 +185,7 @@ export default function BlogList({ posts: blogPosts }: { posts: Omit<BlogPost, "
 
         {/* Results count */}
         <div className="mb-6">
-          <span className="font-pixel text-[9px] text-slate-400">
+          <span className="font-pixel text-[10px] text-slate-400">
             {filtered.length} POST{filtered.length !== 1 ? "S" : ""} FOUND
           </span>
         </div>
@@ -187,14 +209,14 @@ export default function BlogList({ posts: blogPosts }: { posts: Omit<BlogPost, "
                       quality={60}
                     />
                     <div
-                      className="absolute top-2 left-2 px-2 py-0.5 border font-pixel text-[7px]"
+                      className="absolute top-2 left-2 px-2 py-0.5 border font-pixel text-[10px]"
                       style={{
                         color: categoryColors[post.category],
                         borderColor: categoryColors[post.category],
-                        backgroundColor: `${categoryColors[post.category]}15`,
+                        backgroundColor: "#0F172A",
                       }}
                     >
-                      {post.category.toUpperCase()}
+                      {categoryLabel(post.category)}
                     </div>
                   </div>
 
@@ -203,9 +225,11 @@ export default function BlogList({ posts: blogPosts }: { posts: Omit<BlogPost, "
                     <h2 className="font-pixel text-[11px] text-dark-900 dark:text-white mb-2 leading-relaxed group-hover:text-pixel-blue transition-colors line-clamp-3">
                       {post.title}
                     </h2>
-                    <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-4 flex-1 line-clamp-3">
-                      {post.excerpt}
-                    </p>
+                    <div className="flex-1 mb-4">
+                      <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed line-clamp-3">
+                        {post.excerpt}
+                      </p>
+                    </div>
 
                     {/* Tags */}
                     <div className="flex flex-wrap gap-1.5 mb-3">
@@ -220,15 +244,9 @@ export default function BlogList({ posts: blogPosts }: { posts: Omit<BlogPost, "
                     <div className="flex items-center justify-between pt-3 border-t border-dark-200 dark:border-dark-700 text-xs text-slate-400">
                       <span>{formatDate(post.publishedAt)}</span>
                       <div className="flex items-center gap-3">
-                        {post.views && (
-                          <span className="flex items-center gap-1">
-                            <Eye size={10} />
-                            {post.views.toLocaleString()}
-                          </span>
-                        )}
                         <span className="flex items-center gap-1">
                           <Clock size={10} />
-                          {post.readingTime}m
+                          {post.readingTime} min read
                         </span>
                       </div>
                     </div>
@@ -243,8 +261,8 @@ export default function BlogList({ posts: blogPosts }: { posts: Omit<BlogPost, "
             <div className="font-pixel text-4xl mb-4">404</div>
             <p className="font-pixel text-[10px] text-slate-400">NO POSTS FOUND</p>
             <button
-              onClick={() => { setSearch(""); setActiveCategory("all"); setActiveTag(null); }}
-              className="mt-4 pixel-btn-secondary text-[9px]"
+              onClick={() => { setSearch(""); setActiveCategory("all"); selectTag(null); }}
+              className="mt-4 pixel-btn-secondary text-[10px]"
             >
               RESET FILTERS
             </button>
