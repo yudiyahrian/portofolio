@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Duel, FULL_HEALTH, HEIGHT, WIDTH, WINS_NEEDED, type Phase, type Side } from "@/lib/arcade/duel";
 import { DuelPainter } from "@/lib/arcade/duelDrawing";
 import { rewardFor, type Opponent } from "@/lib/arcade/opponents";
+import { bringIntoView } from "@/lib/arcade/scroll";
 import { playCoins, playSound } from "@/lib/arcade/sound";
 import { addCoins } from "@/lib/arcade/store";
 import { cn } from "@/lib/utils";
@@ -25,8 +26,6 @@ const KEYS: Record<string, [Side, Action]> = {
   ArrowUp: [1, "jump"],
   ArrowDown: [1, "attack"],
 };
-
-const UNDER_HEADER = 80; // the scroll-padding-top of the site
 
 /** The part of the game that is shown around the canvas */
 interface Screen {
@@ -178,8 +177,7 @@ export default function SamuraiDuel() {
     duel.start(opponent === "friend" ? null : opponent);
 
     // On a low screen, the buttons under the game may not be in view yet
-    const { top, bottom } = machine.current!.getBoundingClientRect();
-    if (top < UNDER_HEADER || bottom > window.innerHeight) machine.current!.scrollIntoView();
+    bringIntoView(machine.current!);
   }
 
   const names = namesFor(opponent);

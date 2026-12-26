@@ -12,6 +12,8 @@ const SOUNDS = [
   "round", "fight", "jump", "swing", "hit", "clash", "ko", "time",
   // Ultimate Tic-Tac-Toe
   "mark", "claim",
+  // Bug Squash
+  "squash",
   // Claw machine
   "motor", "grab", "fall", "land",
   // Vending machine

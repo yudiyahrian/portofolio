@@ -9,7 +9,7 @@ import SoundButton from "@/components/arcade/SoundButton";
 export const metadata: Metadata = {
   title: "Arcade",
   description:
-    "Four small games to play in your browser: a samurai fighting game, Ultimate Tic-Tac-Toe, a claw machine full of my projects, and a vending machine that sells my skills.",
+    "Six small games to play in your browser: a samurai duel, Ultimate Tic-Tac-Toe, bugs to squash, a quiz about my projects, a claw machine, and a vending machine that sells my skills.",
 };
 
 export default function ArcadePage() {
@@ -29,7 +29,7 @@ export default function ArcadePage() {
             Play for real prizes: my projects as plushies, my skills as snacks, and pixels on a board that everybody shares.
           </p>
 
-          <ul className="md:grid md:grid-cols-2 lg:grid-cols-4">
+          <ul className="md:grid md:grid-cols-2 lg:grid-cols-6">
             {arcadeGames.map((game, i) => (
               <li key={game.slug} className="relative pb-6 pt-6 lg:p-0">
                 <div className="lg:hidden absolute inset-x-0 bottom-0 h-20 arcade-carpet" aria-hidden="true" />
@@ -37,16 +37,16 @@ export default function ArcadePage() {
                   href={`/arcade/${game.slug}`}
                   className="group relative grid grid-cols-[144px_1fr] gap-x-5 px-4 lg:px-2 lg:grid-cols-1 lg:justify-items-center lg:text-center lg:h-full lg:grid-rows-[1fr_auto_auto]"
                 >
-                  <div className="order-2 lg:order-1 lg:mb-4">
-                    <h2 className="font-pixel text-sm leading-relaxed">
+                  <div className="order-2 lg:order-1 lg:mb-4 lg:flex lg:flex-col">
+                    <h2 className="font-pixel text-sm lg:text-xs xl:text-sm leading-relaxed">
                       {game.title.split(" ").map((word) => (
-                        <span key={word} className="inline-block mr-[1ch] last:mr-0">
+                        <span key={word} className="inline-block mr-[1ch] last:mr-0 lg:block lg:mr-0">
                           {word}
                         </span>
                       ))}
                     </h2>
-                    <p className="text-sm text-slate-300 text-balance mt-2 lg:max-w-60 lg:mx-auto">{game.description}</p>
-                    <p className="font-pixel text-[10px] text-pixel-yellow mt-3">{game.price}</p>
+                    <p className="text-sm text-slate-300 text-balance mt-2">{game.description}</p>
+                    <p className="font-pixel text-[10px] text-pixel-yellow mt-3 lg:mt-auto lg:pt-3">{game.price}</p>
                     <span className="lg:hidden inline-block mt-4 pixel-btn-primary">PLAY</span>
                   </div>
                   <div className="order-1 lg:order-2 arcade-machine" style={{ animationDelay: `${0.5 + i * 0.35}s` }}>
@@ -57,7 +57,7 @@ export default function ArcadePage() {
                       height={104}
                       unoptimized
                       priority
-                      className="image-rendering-pixel w-36 h-52 lg:w-54 lg:h-78 transition-transform duration-100 group-hover:-translate-y-2 group-active:translate-y-0"
+                      className="image-rendering-pixel w-36 h-52 transition-transform duration-100 group-hover:-translate-y-2 group-active:translate-y-0"
                     />
                   </div>
                   <span className="order-3 hidden lg:inline-block mt-5 pixel-btn-primary">PLAY</span>

@@ -3,7 +3,9 @@ import { cn } from "@/lib/utils";
 const COLORS = {
   purple: { body: "#7c3aed", light: "#b99aff", dark: "#4c1d95", sign: "#1c0f3d", name: "#ffd166" },
   blue: { body: "#2563eb", light: "#7fb0ff", dark: "#1e3a8a", sign: "#0f172a", name: "#ffffff" },
+  green: { body: "#16a34a", light: "#86efac", dark: "#14532d", sign: "#052e16", name: "#bef264" },
   yellow: { body: "#fbbf24", light: "#fde68a", dark: "#b45309", sign: "#b91c1c", name: "#ffffff" },
+  white: { body: "#e2e8f0", light: "#ffffff", dark: "#94a3b8", sign: "#1a1c2c", name: "#ffffff" },
   red: { body: "#dc2626", light: "#ff8080", dark: "#7f1d1d", sign: "#fff7ed", name: "#b91c1c" },
 };
 

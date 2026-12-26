@@ -2,16 +2,20 @@
 
 import { useSyncExternalStore } from "react";
 
-/** Coins, prizes and whether the sound is on. They stay in the visitor's own browser. */
+/** Everything the arcade remembers. It stays in the visitor's own browser. */
 export interface ArcadeSave {
   coins: number;
   plushies: string[];
   snacks: string[];
+  /** Questions of the quiz that were answered right */
+  answers: string[];
+  /** Most bugs in one round of Bug Squash */
+  record: number;
   sound: boolean;
 }
 
 const KEY = "yudiya-arcade";
-const FRESH: ArcadeSave = { coins: 3, plushies: [], snacks: [], sound: false };
+const FRESH: ArcadeSave = { coins: 3, plushies: [], snacks: [], answers: [], record: 0, sound: false };
 
 const listeners = new Set<() => void>();
 
@@ -24,10 +28,14 @@ function parse(stored: string | null): ArcadeSave {
     if (!saved) return FRESH;
     const strings = (list: unknown) =>
       Array.isArray(list) ? list.filter((item): item is string => typeof item === "string") : [];
+    const count = (number: unknown, otherwise: number) =>
+      Number.isInteger(number) && Number(number) >= 0 ? Number(number) : otherwise;
     return {
-      coins: Number.isInteger(saved.coins) && saved.coins >= 0 ? saved.coins : FRESH.coins,
+      coins: count(saved.coins, FRESH.coins),
       plushies: strings(saved.plushies),
       snacks: strings(saved.snacks),
+      answers: strings(saved.answers),
+      record: count(saved.record, FRESH.record),
       sound: saved.sound === true,
     };
   } catch {
@@ -86,6 +94,10 @@ export function addCoins(amount: number) {
   write({ ...current, coins: current.coins + amount });
 }
 
+export function setRecord(record: number) {
+  write({ ...readSave(), record });
+}
+
 /** Takes one coin. Returns false when there are none left. */
 export function spendCoin(): boolean {
   const current = readSave();
@@ -94,8 +106,8 @@ export function spendCoin(): boolean {
   return true;
 }
 
-/** Puts a prize on the shelf. Returns true when it is a new one. */
-export function collect(shelf: "plushies" | "snacks", id: string): boolean {
+/** Puts something into one of the collections. Returns true when it is a new one. */
+export function collect(shelf: "plushies" | "snacks" | "answers", id: string): boolean {
   const current = readSave();
   if (current[shelf].includes(id)) return false;
   write({ ...current, [shelf]: [...current[shelf], id] });

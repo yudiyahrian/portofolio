@@ -633,6 +633,82 @@
 .duel-banner { font-size: clamp(28px, 7cqw, 45px); animation: bannerIn 0.2s steps(3) both; }
 @keyframes bannerIn { from { transform: scale(2); opacity: 0; } }
 
+/* Bug Squash. In bugs.png, every kind of bug has two steps and a splat. */
+.squash-machine { --line: clamp(28px, calc((100dvh - 352px) / 9), 40px); }
+@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+  .squash-machine { --line: clamp(24px, calc((100dvh - 150px) / 9), 32px); }
+}
+.bug {
+  --px: 2px;
+  position: absolute;
+  top: 50%;
+  width: calc(18 * var(--px));
+  height: calc(14 * var(--px));
+  margin: calc(-7 * var(--px)) 0 0 calc(-9 * var(--px));
+  background: url('/images/arcade/bugs.png') calc(-54 * var(--kind) * var(--px)) 0 / calc(162 * var(--px)) 100% no-repeat;
+  image-rendering: pixelated;
+}
+@media (min-width: 640px) and (min-height: 640px) {
+  .bug { --px: 3px; }
+}
+.bug-alive { pointer-events: auto; animation: bugSteps 0.25s steps(2) infinite; }
+.bug-alive::after { content: ''; position: absolute; inset: -9px -12px; } /* fingers are bigger than bugs */
+.bug-splat { background-position-x: calc((-54 * var(--kind) - 36) * var(--px)); }
+@keyframes bugSteps { to { background-position-x: calc((-54 * var(--kind) - 36) * var(--px)); } }
+.squash-broken {
+  text-decoration: underline wavy #ff6b6b 2px;
+  text-underline-offset: 4px;
+  animation: lineShake 0.2s steps(4);
+}
+@keyframes lineShake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+/* One block for every second */
+.squash-time {
+  --block: #4ade80;
+  background-image: repeating-linear-gradient(90deg, var(--block) 0 calc(100% / 30 - 2px), transparent 0 calc(100% / 30));
+}
+.squash-hurry { --block: #f87171; }
+
+/* Project Quiz */
+.quiz-screen {
+  background: #1b2559 conic-gradient(from 270deg at 3px 3px, #31407f 90deg, transparent 0) 12px 12px / 24px 24px;
+}
+/* A box with pixel corners, and steps that point at the one who speaks */
+.quiz-bubble {
+  position: relative;
+  margin: 4px;
+  padding: 6px 10px;
+  color: #1a1c2c;
+  background: #ffffff;
+  box-shadow: 0 -4px #ffffff, 0 4px #ffffff, -4px 0 #ffffff, 4px 0 #ffffff;
+}
+.quiz-bubble::before {
+  content: '';
+  position: absolute;
+  bottom: 16px;
+  left: -16px;
+  width: 12px;
+  height: 12px;
+  background: #ffffff;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%, 0 67%, 33% 67%, 33% 33%, 67% 33%, 67% 0);
+}
+.quiz-bubble-down::before { left: 50%; bottom: -16px; clip-path: polygon(0 0, 100% 0, 67% 0, 67% 33%, 33% 33%, 33% 67%, 0 67%); }
+/* The same buttons as in the picture of the machine */
+.quiz-key {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 30px;
+  padding-bottom: 4px;
+  color: #1a1c2c;
+  box-shadow: inset 0 3px rgba(255, 255, 255, 0.45), inset 0 -5px rgba(0, 0, 0, 0.3);
+}
+.group:enabled:hover .quiz-key, .group:enabled:active .quiz-key {
+  padding-bottom: 0;
+  box-shadow: inset 0 3px rgba(255, 255, 255, 0.45), inset 0 -2px rgba(0, 0, 0, 0.3);
+}
+
 /* Vending machine: stacked on a phone, side by side on wider screens */
 .vending-parts {
   display: grid;

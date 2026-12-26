@@ -7,7 +7,7 @@ Built with Next.js 16, TypeScript, Tailwind CSS, and Framer Motion.
 ## ✨ Features
 
 - 🎮 **Retro 8-bit design** — pixel borders, animations, CRT overlay, floating particles
-- 🕹️ **Arcade** — a fighting game, Ultimate Tic-Tac-Toe, a claw machine and a vending machine, at `/arcade`. The 8-bit sounds are off until you turn them on
+- 🕹️ **Arcade** — six small games at `/arcade`: a fighting game, Ultimate Tic-Tac-Toe, Bug Squash, a quiz about my projects, a claw machine and a vending machine. The 8-bit sounds are off until you turn them on
 - 📱 **Fully responsive** — mobile-first design, hamburger menu with slide-out nav
 - 🌙 **Dark/Light mode** — system preference detection with manual toggle
 - ⚡ **Performance** — Server Components by default, static generation, optimized images
@@ -73,8 +73,10 @@ src/
 │   ├── achievements.ts
 │   ├── arcade.ts           # Machines and prizes
 │   ├── blog.ts
+│   ├── bugSquash.ts        # The code that the bugs walk over
 │   ├── experience.ts
 │   ├── projects.ts
+│   ├── quiz.ts             # Questions and answers
 │   ├── site.ts
 │   └── skills.ts
 ├── lib/                    # Utility functions
@@ -116,6 +118,11 @@ Edit `src/data/experience.ts` to update your work history.
 
 ### Update Skills
 Edit `src/data/skills.ts` to update your technical skills and proficiency levels.
+
+### Change the Quiz
+The questions of the Project Quiz are in `src/data/quiz.ts`. The first answer of each one is the right one, and the game mixes them. Every answer has to stand on the page of its project, because visitors look it up there. When you change a question, keep its `id`: it decides who already got a coin for it.
+
+The code that the bugs of Bug Squash walk over is in `src/data/bugSquash.ts`, nine lines for each piece.
 
 ### Change Arcade Sounds
 The sounds are small mp3 files in `public/sounds/arcade`. To change one, replace the file and keep its name. For the volume of all of them, change `VOLUME` in `src/lib/arcade/sound.ts`.

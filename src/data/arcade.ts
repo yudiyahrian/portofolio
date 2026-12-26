@@ -23,6 +23,18 @@ export const arcadeGames: ArcadeGame[] = [
     price: "Free",
   },
   {
+    slug: "bug-squash",
+    title: "Bug Squash",
+    description: "Tap the bugs, but leave the good code alone. 10 bugs pay a coin.",
+    price: "Free",
+  },
+  {
+    slug: "project-quiz",
+    title: "Project Quiz",
+    description: "5 questions about what I built. Every right answer pays a coin.",
+    price: "Free",
+  },
+  {
     slug: "claw-machine",
     title: "Claw Machine",
     description: "Grab a plushie. Each one is a project I built.",
@@ -93,7 +105,7 @@ const SNACKS = [
 ];
 
 /** "Audify — Audit Management System" becomes "Audify" */
-const shortName = (title: string) => title.split(" — ")[0].replace(/ \(.*\)$/, "");
+export const shortName = (title: string) => title.split(" — ")[0].replace(/ \(.*\)$/, "");
 
 export const plushies: Plush[] = PLUSHIES.flatMap((slug, sprite) => {
   const project = getProjectBySlug(slug);
