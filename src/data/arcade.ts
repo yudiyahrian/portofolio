@@ -73,6 +73,7 @@ const PLUSHIES = [
   "stepwave",
   "grainbox",
   "maze-race",
+  "dimeboard",
 ];
 
 /** Same order as the drawings in public/images/arcade/snacks.png. Names match src/data/skills.ts */

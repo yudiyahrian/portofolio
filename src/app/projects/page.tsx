@@ -14,7 +14,7 @@ export default function ProjectsPage() {
     description: project.description, tech: project.tech,
     category: project.category, image: project.image, status: project.status,
     year: project.year, achievements: project.achievements,
-    github: project.github, demo: project.demo,
+    github: project.github, demo: project.demo, demoLabel: project.demoLabel,
   }));
   return <ProjectList projects={summaries} />;
 }

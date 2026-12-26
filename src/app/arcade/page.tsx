@@ -26,7 +26,7 @@ export default function ArcadePage() {
           </div>
           <h1 className="arcade-sign font-pixel text-4xl sm:text-6xl text-center mt-4 lg:mt-0">ARCADE</h1>
           <p className="text-center text-slate-300 max-w-2xl mx-auto px-4 mt-5 mb-6 lg:mb-8">
-            Play for real prizes: my projects as plushies, and my skills as snacks.
+            Play for real prizes: my projects as plushies, my skills as snacks, and pixels on a board that everybody shares.
           </p>
 
           <ul className="md:grid md:grid-cols-2 lg:grid-cols-4">
@@ -69,6 +69,25 @@ export default function ArcadePage() {
       </section>
 
       <section className="section-container relative grid gap-14 md:grid-cols-2 md:gap-16">
+        {/* Not a page of this app: next.config.js gets it from Cloudflare */}
+        <a href="/dimeboard" className="group md:col-span-2 grid gap-6 md:grid-cols-2 md:gap-16 items-center">
+          <Image
+            src="/dimeboard/board.png"
+            alt=""
+            width={1000}
+            height={1000}
+            unoptimized
+            className="w-full aspect-video object-cover bg-[#274a86] border-3 border-dark-700 dark:border-dark-600"
+          />
+          <div>
+            <h2 className="font-pixel text-lg leading-relaxed text-dark-900 dark:text-white">DIMEBOARD</h2>
+            <p className="mt-3 text-slate-600 dark:text-slate-300">
+              One board with a million pixels for all visitors of this site. Draw something on it, and pay with the coins you win here.
+            </p>
+            <p className="font-pixel text-[10px] leading-relaxed text-yellow-700 dark:text-pixel-yellow mt-4">1 coin buys 10 pixels</p>
+            <span className="inline-block mt-5 pixel-btn-primary">OPEN THE BOARD</span>
+          </div>
+        </a>
         <PrizeShelf shelf="plushies" title="YOUR PLUSHIES" prizes={plushies} />
         <PrizeShelf shelf="snacks" title="YOUR SNACKS" prizes={snacks} />
       </section>

@@ -13,6 +13,8 @@ export interface Project {
   category: ProjectCategory;
   github?: string;
   demo?: string;
+  /** What the button to it says, if it is more than a demo */
+  demoLabel?: string;
   featured: boolean;
   status: "completed" | "in-progress" | "concept";
   year: number;

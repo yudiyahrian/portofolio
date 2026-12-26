@@ -50,6 +50,45 @@ The interface is in Indonesian, adapts to phones and desktops, and has a light a
       "Wrapped the invoice, its items, the stock changes and the vehicle's last service date in a single database transaction, so either everything is saved or nothing is. Every sale is also logged with the stock before and after it.",
   },
   {
+    id: "19",
+    slug: "dimeboard",
+    title: "Dimeboard — One Million Pixels for Sale",
+    tagline: "Ten Pixels for Every Coin You Win in the Arcade",
+    description:
+      "One board with a million pixels for everybody. Draw something, buy the pixels it is made of with the coins you win in the arcade, and repaint them for free. Built with React, WebGL and Cloudflare Workers.",
+    longDescription: `Dimeboard is one board of 1,000 by 1,000 pixels for everybody. Draw right on the board, write a text or drop a picture on it, and buy the pixels it is made of. Whoever is there sees your drawing as soon as you have bought it. The pixels stay yours: you can repaint them as often as you like, and you need no account for it.
+
+You pay with the coins that you win in the arcade of this website, and one coin buys ten pixels. Every new visitor starts with three. It is a game, and nobody pays real money.
+
+The board is a server of its own on Cloudflare, and this website shows it as one of its pages. That is why it can see the coins, which only lie in your browser. Changes travel straight from the server to everybody who is looking, and the owner can take bad drawings down.
+
+The graphics chip draws the whole board at once with a small WebGL program. From close up, every pixel is a round peg in a hole. From far away, the pegs become a picture.`,
+    image: "/images/dimeboard/thumbnail_dimeboard.webp",
+    images: [
+      "/images/dimeboard/ss1.webp",
+      "/images/dimeboard/ss2.webp",
+      "/images/dimeboard/ss3.webp",
+      "/images/dimeboard/ss4.webp",
+    ],
+    tech: ["React JS", "TypeScript", "WebGL", "Cloudflare Workers", "SQLite", "WebSockets"],
+    category: "fullstack",
+    github: "https://github.com/yudiyahrian/dimeboard",
+    demo: "/dimeboard",
+    demoLabel: "Live board",
+    featured: true,
+    status: "completed",
+    year: 2026,
+    achievements: [
+      "Two people can never buy the same pixel",
+      "Everybody who is looking sees a new drawing at once, without reloading",
+      "88 automatic tests for the server and the page",
+    ],
+    challenges:
+      "Two people can want the same pixels at the same moment. And the coins are only written down in the visitor's browser, so somebody clever can simply make some up.",
+    solution:
+      "Sent all orders through one place, one after another, so the second person learns right away which pixels are gone. Made-up coins look like real ones, so the server keeps its own count: one person can spend 100 coins a day, and one internet connection 300.",
+  },
+  {
     id: "14",
     slug: "mergeboard",
     title: "Mergeboard — Multiplayer Whiteboard",
@@ -74,7 +113,7 @@ The merging is written in Rust without any library. The app, the server and the 
     category: "fullstack",
     github: "https://github.com/yudiyahrian/mergeboard",
     demo: "/demos/mergeboard",
-    featured: true,
+    featured: false,
     status: "completed",
     year: 2026,
     achievements: [

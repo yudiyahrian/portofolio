@@ -105,6 +105,9 @@ Five projects run on this site, at `/demos/<name>`. Each one has its own reposit
 | `shader-loom`, `stepwave`, `grainbox`, `maze-race` | `trunk build --release --public-url /demos/<name>/` | `dist` |
 | `mergeboard` | `./build.sh /demos/mergeboard/` | `app/build/web` |
 
+### Dimeboard
+The board at `/dimeboard` is not in this repository. [Dimeboard](https://github.com/yudiyahrian/dimeboard) runs on Cloudflare, and this site passes its pages on. So the board is a part of the site and can take the coins that visitors win in the arcade. Its address on Cloudflare is `DIMEBOARD` in `next.config.js`. To try a change to the board together with this site, start both and set `DIMEBOARD_URL=http://localhost:8787`.
+
 ### Add Blog Posts
 Edit `src/data/blog.ts` to add blog posts. Posts support markdown-like syntax with code blocks.
 

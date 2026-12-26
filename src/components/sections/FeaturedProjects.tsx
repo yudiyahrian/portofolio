@@ -106,9 +106,9 @@ export default function FeaturedProjects() {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="font-pixel text-[10px] text-green-700 dark:text-green-400 hover:underline flex items-center gap-1"
-                      aria-label={`${project.title} live demo`}
+                      aria-label={`${project.title}: ${project.demoLabel ?? "live demo"}`}
                     >
-                      LIVE DEMO
+                      {(project.demoLabel ?? "Live Demo").toUpperCase()}
                       <ExternalLink size={11} aria-hidden="true" />
                     </a>
                   )}

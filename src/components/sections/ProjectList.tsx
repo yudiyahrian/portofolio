@@ -21,7 +21,7 @@ const categories = [
   { id: "web", label: "WEB" },
 ];
 
-type ProjectSummary = Pick<Project, "id" | "slug" | "title" | "description" | "tech" | "category" | "image" | "status" | "year" | "achievements" | "github" | "demo">;
+type ProjectSummary = Pick<Project, "id" | "slug" | "title" | "description" | "tech" | "category" | "image" | "status" | "year" | "achievements" | "github" | "demo" | "demoLabel">;
 
 function isIn(project: ProjectSummary, filter: string) {
   if (filter === "all") return true;
@@ -225,9 +225,9 @@ export default function ProjectList({ projects }: { projects: ProjectSummary[] }
                             target="_blank"
                             rel="noopener noreferrer"
                             className="font-pixel text-[10px] text-green-700 dark:text-green-400 hover:underline flex items-center gap-1"
-                            aria-label={`${project.title} live demo`}
+                            aria-label={`${project.title}: ${project.demoLabel ?? "live demo"}`}
                           >
-                            LIVE DEMO
+                            {(project.demoLabel ?? "Live Demo").toUpperCase()}
                             <ExternalLink size={11} aria-hidden="true" />
                           </a>
                         )}

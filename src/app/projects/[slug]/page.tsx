@@ -117,7 +117,7 @@ export default async function ProjectDetailPage({ params }: Props) {
                     className="pixel-btn-green flex items-center gap-2 text-[10px]"
                   >
                     <ExternalLink size={12} />
-                    LIVE DEMO
+                    {(project.demoLabel ?? "Live Demo").toUpperCase()}
                   </a>
                 )}
               </div>
@@ -290,7 +290,7 @@ export default async function ProjectDetailPage({ params }: Props) {
                         className="flex items-center gap-2 text-sm text-slate-500 hover:text-pixel-green transition-colors"
                       >
                         <ExternalLink size={14} />
-                        Live Demo
+                        {project.demoLabel ?? "Live Demo"}
                       </a>
                     )}
                   </div>

@@ -13,52 +13,63 @@ export interface ArcadeSave {
 const KEY = "yudiya-arcade";
 const FRESH: ArcadeSave = { coins: 3, plushies: [], snacks: [], sound: false };
 
-let save: ArcadeSave | null = null;
 const listeners = new Set<() => void>();
 
-function load(): ArcadeSave {
+let save = FRESH;
+let text: string | null = null; // What the browser has stored for this save
+
+function parse(stored: string | null): ArcadeSave {
   try {
-    const stored = JSON.parse(localStorage.getItem(KEY) ?? "null");
-    if (!stored) return FRESH;
+    const saved = JSON.parse(stored ?? "null");
+    if (!saved) return FRESH;
     const strings = (list: unknown) =>
       Array.isArray(list) ? list.filter((item): item is string => typeof item === "string") : [];
     return {
-      coins: Number.isInteger(stored.coins) && stored.coins >= 0 ? stored.coins : FRESH.coins,
-      plushies: strings(stored.plushies),
-      snacks: strings(stored.snacks),
-      sound: stored.sound === true,
+      coins: Number.isInteger(saved.coins) && saved.coins >= 0 ? saved.coins : FRESH.coins,
+      plushies: strings(saved.plushies),
+      snacks: strings(saved.snacks),
+      sound: saved.sound === true,
     };
   } catch {
-    return FRESH; // storage is blocked or damaged: start over
+    return FRESH; // damaged: start over
   }
 }
 
+/** Looks at what is stored every time, because the board at /dimeboard spends the same coins. */
 export function readSave(): ArcadeSave {
-  save ??= load();
+  try {
+    const stored = localStorage.getItem(KEY);
+    if (stored !== text) {
+      save = parse(stored);
+      text = stored;
+    }
+  } catch {
+    // Storage is blocked: the games still work until the tab closes
+  }
   return save;
 }
 
 function write(next: ArcadeSave) {
   save = next;
   try {
-    localStorage.setItem(KEY, JSON.stringify(next));
+    const stored = JSON.stringify(next);
+    localStorage.setItem(KEY, stored);
+    text = stored;
   } catch {
-    // Storage is blocked: the game still works until the tab closes
+    // See above
   }
   listeners.forEach((listener) => listener());
 }
 
 function subscribe(listener: () => void) {
-  const fromOtherTab = (event: StorageEvent) => {
-    if (event.key !== KEY && event.key !== null) return;
-    save = load();
-    listener();
-  };
   listeners.add(listener);
-  window.addEventListener("storage", fromOtherTab);
+  // Coins were won or spent in another tab, or on the board while the browser kept this page for the back button
+  window.addEventListener("storage", listener);
+  window.addEventListener("pageshow", listener);
   return () => {
     listeners.delete(listener);
-    window.removeEventListener("storage", fromOtherTab);
+    window.removeEventListener("storage", listener);
+    window.removeEventListener("pageshow", listener);
   };
 }
 

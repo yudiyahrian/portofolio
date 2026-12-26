@@ -80,7 +80,10 @@ export class ClawGame {
     const left = CHUTE + WALL + RADIUS;
     const room = WIDTH - RADIUS - left;
     this.plushies = order.map((id, i) => {
-      const x = left + ((i % 6) / 5) * room + (this.random() - 0.5) * 4;
+      // An unfinished row goes to the middle. Next to the glass, a high one would roll into the chute.
+      const inRow = Math.min(6, order.length - Math.floor(i / 6) * 6);
+      const place = inRow === 6 ? (i % 6) / 5 : ((i % 6) + 0.5) / inRow;
+      const x = left + place * room + (this.random() - 0.5) * 4;
       const y = FLOOR - RADIUS - Math.floor(i / 6) * 24 - this.random() * 6;
       return { id, x, y, px: x, py: y, angle: (this.random() - 0.5) * 0.8, spin: 0 };
     });
