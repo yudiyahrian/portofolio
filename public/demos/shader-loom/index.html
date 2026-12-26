@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Shader Loom: tie nodes together and watch the picture change</title>
+    <meta name="description" content="A visual shader editor. Tie nodes together, watch the picture change, and share it as a link." />
+    <meta property="og:title" content="Shader Loom" />
+    <meta property="og:description" content="A visual shader editor. Tie nodes together, watch the picture change, and share it as a link." />
+    <meta property="og:image" content="https://www.yudiya.my.id/demos/shader-loom/preview.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#121738" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%231c2350' d='M0 0h16v16H0z'/%3E%3Cg fill='%23f6eddb'%3E%3Cpath d='M8 8C4 7 2 5 2 2c3 0 5 2 6 6zM8 8c1-4 3-6 6-6 0 3-2 5-6 6zM8 8c4 1 6 3 6 6-3 0-5-2-6-6zM8 8c-1 4-3 6-6 6 0-3 2-5 6-6z'/%3E%3C/g%3E%3C/svg%3E" />
+    
+<script type="module">
+import init, * as bindings from '/demos/shader-loom/shader-loom-58b4af4a715c43bf.js';
+const wasm = await init({ module_or_path: '/demos/shader-loom/shader-loom-58b4af4a715c43bf_bg.wasm' });
+
+
+window.wasmBindings = bindings;
+
+
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
+
+</script>
+    
+    <style>
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+        overscroll-behavior: none;
+        background: #121738;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: 100dvh;
+        touch-action: none;
+        outline: none;
+      }
+      #note {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        text-align: center;
+        font: 600 18px/1.4 system-ui, sans-serif;
+        color: #f6eddb;
+        pointer-events: none;
+      }
+    </style>
+  <link rel="modulepreload" href="/demos/shader-loom/shader-loom-58b4af4a715c43bf.js" crossorigin="anonymous" integrity="sha384-UfBocBtZveM+37TSQO4Rrft7xBT0cYBhvNGPzPWcNYLv9bnwq1dh8jeTyM0Hikcp"><link rel="preload" href="/demos/shader-loom/shader-loom-58b4af4a715c43bf_bg.wasm" crossorigin="anonymous" integrity="sha384-LCIRvVy4P/DvpklKpwKBakuSkmqRaawNiFEDOmgT2nlYDYRGbgx1W/bRoQmecbzc" as="fetch" type="application/wasm"></head>
+  <body>
+    <canvas id="app"></canvas>
+    <p id="note">Setting up the loom&hellip;</p>
+    <noscript>Shader Loom runs in your browser and needs JavaScript and WebAssembly.</noscript>
+  </body>
+</html>

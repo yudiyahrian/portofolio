@@ -82,6 +82,11 @@ src/
 │   └── utils.ts
 └── types/                  # TypeScript type definitions
     └── index.ts
+
+public/
+├── demos/                  # Finished web apps, one folder for each live demo
+├── images/                 # Pictures of the projects and the arcade
+└── sounds/arcade/
 ```
 
 ## 🎨 Customization
@@ -91,6 +96,14 @@ Edit `src/data/site.ts` to update your name, email, social links, and stats.
 
 ### Add Projects
 Edit `src/data/projects.ts` to add your projects. Follow the existing `Project` type structure.
+
+### Update a Live Demo
+Five projects run on this site, at `/demos/<name>`. Each one has its own repository. To update a demo, build it there and replace the files in `public/demos/<name>` with the new ones:
+
+| Demo | Build | New files |
+| ---- | ----- | --------- |
+| `shader-loom`, `stepwave`, `grainbox`, `maze-race` | `trunk build --release --public-url /demos/<name>/` | `dist` |
+| `mergeboard` | `./build.sh /demos/mergeboard/` | `app/build/web` |
 
 ### Add Blog Posts
 Edit `src/data/blog.ts` to add blog posts. Posts support markdown-like syntax with code blocks.

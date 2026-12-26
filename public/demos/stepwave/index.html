@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Stepwave: a music studio in your browser</title>
+    <meta name="description" content="Make a beat with drums, a bass, chords and a gamelan, and share it by link." />
+    <meta property="og:title" content="Stepwave" />
+    <meta property="og:description" content="Make a beat with drums, a bass, chords and a gamelan, and share it by link." />
+    <meta property="og:image" content="https://www.yudiya.my.id/demos/stepwave/preview.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#1c603a" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231c603a'/%3E%3Cpath d='M0 16q5-14 11 0t11 0 10 0' fill='none' stroke='%23fff6e4' stroke-width='2.4'/%3E%3Ccircle cx='6' cy='9.5' r='5' fill='%23ff8fbe'/%3E%3Ccircle cx='17' cy='21.5' r='5' fill='%23ffd23f'/%3E%3Ccircle cx='26.5' cy='11.500' r='4' fill='%238cd9f5'/%3E%3C/svg%3E" />
+    
+<script type="module">
+import init, * as bindings from '/demos/stepwave/stepwave-824d07adafa53ca9.js';
+const wasm = await init({ module_or_path: '/demos/stepwave/stepwave-824d07adafa53ca9_bg.wasm' });
+
+
+window.wasmBindings = bindings;
+
+
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
+
+</script>
+    
+    
+    
+    <style>
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+        overscroll-behavior: none;
+        background: #1c603a;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: 100dvh;
+        touch-action: none;
+        outline: none;
+      }
+      #note {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        text-align: center;
+        font: 600 18px/1.4 system-ui, sans-serif;
+        color: #fff6e4;
+        pointer-events: none;
+      }
+    </style>
+  <link rel="modulepreload" href="/demos/stepwave/stepwave-824d07adafa53ca9.js" crossorigin="anonymous" integrity="sha384-vT0Yi7UxbWu7ICXThRL8Ut7GN8Ap88a/TDUfVpCNP5sd4Snm7M00aGhmF42e20rJ"><link rel="modulepreload" href="/demos/stepwave/snippets/stepwave-08380c20f9ef3553/web/audio.js" crossorigin="anonymous" integrity="sha384-OMZ4J5QB8ugLTacrzvMbJpt8bYU10PS5e2Jm4Y4FAUkWvxhSSsnFOcS+tAjg5kqo"><link rel="preload" href="/demos/stepwave/stepwave-824d07adafa53ca9_bg.wasm" crossorigin="anonymous" integrity="sha384-QHQjuFr4KsUbXnsvncXzZPZluBLC6Ltnj2tDmt0NKZ3//MA8pX3V8tEeo2aUtWER" as="fetch" type="application/wasm"></head>
+  <body>
+    <canvas id="app"></canvas>
+    <p id="note">Tuning the strings&hellip;</p>
+    <noscript>Stepwave runs in your browser and needs JavaScript and WebAssembly.</noscript>
+  </body>
+</html>

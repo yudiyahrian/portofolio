@@ -2,6 +2,236 @@ import { Project } from "@/types";
 
 export const projects: Project[] = [
   {
+    id: "13",
+    slug: "spart",
+    title: "Spart — Workshop Management System",
+    tagline: "Invoices, Stock & Service Reminders for Repair Workshops",
+    description:
+      "A management system for vehicle repair workshops: customers, vehicles, invoices, spare-part stock, WhatsApp reminders and profit reports in one app. Built with Next.js, TypeScript and MySQL.",
+    longDescription: `Spart is a management system for vehicle repair workshops. It keeps the daily work in one place: customers and their vehicles, invoices, spare-part stock, service reminders and reports.
+
+Creating an invoice takes the parts out of stock and adds the visit to the vehicle's service history. An invoice can be paid in full, with a down payment, or through an online payment link from Xendit, and it can be saved as a PDF. When a part reaches its minimum stock, the app shows a warning.
+
+Service reminders open WhatsApp with the message already written, for example when an oil change is due or an invoice is still unpaid. The reports show revenue, profit and margin for the last 7, 30 or 90 days, and can be downloaded as an Excel file.
+
+The interface is in Indonesian, adapts to phones and desktops, and has a light and a dark theme.`,
+    image: "/images/spart/thumbnail_spart.webp",
+    images: [
+      "/images/spart/ss1.webp",
+      "/images/spart/ss2.webp",
+      "/images/spart/ss3.webp",
+      "/images/spart/ss4.webp",
+      "/images/spart/ss5.webp",
+      "/images/spart/ss6.webp",
+    ],
+    tech: [
+      "Next.js",
+      "TypeScript",
+      "MySQL",
+      "Drizzle ORM",
+      "Better Auth",
+      "Tailwind CSS",
+      "Recharts",
+      "Xendit",
+      "Docker",
+    ],
+    category: "fullstack",
+    featured: true,
+    status: "completed",
+    year: 2026,
+    achievements: [
+      "Every invoice updates the stock and the vehicle's service history",
+      "WhatsApp reminders, PDF invoices and Excel reports",
+      "Online payment links through Xendit",
+    ],
+    challenges:
+      "Keeping invoices, stock and service history correct together. One saved invoice changes several tables, and a failure halfway would leave the stock wrong.",
+    solution:
+      "Wrapped the invoice, its items, the stock changes and the vehicle's last service date in a single database transaction, so either everything is saved or nothing is. Every sale is also logged with the stock before and after it.",
+  },
+  {
+    id: "14",
+    slug: "mergeboard",
+    title: "Mergeboard — Multiplayer Whiteboard",
+    tagline: "Draw Together, Even Offline",
+    description:
+      "A shared whiteboard with live pointers that keeps working without internet. When the connection is back, everybody's changes merge by themselves. Built with Flutter and a Rust core that runs as WebAssembly.",
+    longDescription: `Mergeboard is a whiteboard for several people at once: a pen, sticky notes, boxes, circles and arrows, with a live pointer for everybody in the room. The address of a room is its invitation, so there are no accounts.
+
+It also works offline. Every change happens on your own board first and reaches the others as soon as there is a network again. If one person moves a note while another one colors it, both changes stay. If both write in it, both texts stay.
+
+The live demo puts two people side by side on one page, and the zipper between them is the network. Open it, change something on both sides, and close it again. Or press "Show me" and watch. Real rooms run on a small Rust server that is part of the repository.
+
+The merging is written in Rust without any library. The app, the server and the tests all use the same code.`,
+    image: "/images/mergeboard/thumbnail_mergeboard.webp",
+    images: [
+      "/images/mergeboard/ss1.webp",
+      "/images/mergeboard/ss2.webp",
+      "/images/mergeboard/ss3.webp",
+      "/images/mergeboard/ss4.webp",
+    ],
+    tech: ["Flutter", "Dart", "Rust", "WebAssembly", "CRDT", "WebSockets", "axum"],
+    category: "fullstack",
+    github: "https://github.com/yudiyahrian/mergeboard",
+    demo: "/demos/mergeboard",
+    featured: true,
+    status: "completed",
+    year: 2026,
+    achievements: [
+      "Offline changes merge by themselves, even inside the same text",
+      "Live pointers show where everybody is and what they hold",
+      "In 400 random test runs, up to five people always ended up with the same board",
+    ],
+    challenges:
+      "Two people change the same note while both are offline. Nobody can ask the other one, their clocks do not agree, and in the end both have to see the same board.",
+    solution:
+      "Used a CRDT, a data structure that gives the same result in whatever order the changes arrive. Every property of a note remembers its newest change, and text is a tree of letters, so words that two people write at the same place end up next to each other.",
+  },
+  {
+    id: "15",
+    slug: "shader-loom",
+    title: "Shader Loom — Visual Shader Editor",
+    tagline: "Connect Nodes, Watch the Picture Change",
+    description:
+      "A visual editor for shaders, the small programs that draw on the graphics card. Connect nodes, drag a number, and the picture follows at once. A compiler written in Rust turns the graph into code.",
+    longDescription: `Shader Loom is an editor for shaders, the small programs that run on the graphics card. Instead of writing code, you tie nodes together. There are 51 of them: they bend space, draw shapes, make textures, do math and mix colors. Every node shows its own result, live.
+
+Behind it is a small compiler. It turns the graph into a list of simple instructions, removes everything that is not needed, and writes code that a person can read. The batik pattern, for example, goes from 62 instructions to 48. The code can be copied to Shadertoy.
+
+Creations are shared as a link. The whole graph is in the address, so there is no account and no server. Seven patterns are ready to start from, among them batik kawung, silk and a sunset.`,
+    image: "/images/shader-loom/thumbnail_shader-loom.webp",
+    images: [
+      "/images/shader-loom/ss1.webp",
+      "/images/shader-loom/ss2.webp",
+      "/images/shader-loom/ss3.webp",
+      "/images/shader-loom/ss4.webp",
+    ],
+    tech: ["Rust", "egui", "WebAssembly", "WebGL", "GLSL"],
+    category: "web",
+    github: "https://github.com/yudiyahrian/shader-loom",
+    demo: "/demos/shader-loom",
+    featured: false,
+    status: "completed",
+    year: 2026,
+    achievements: [
+      "51 nodes, and every one shows its own live picture",
+      "6,000 random graphs give the same colors before and after the optimizer",
+      "A link holds the whole creation, without a server",
+    ],
+    challenges:
+      "Every node shows a live picture, and the numbers change while somebody drags them. Building a new program for every node and every change would make the editor slow.",
+    solution:
+      "The numbers are sent along with every frame instead of being part of the program, so dragging never needs a new one. All the small pictures share one program that can stop after any node.",
+  },
+  {
+    id: "16",
+    slug: "stepwave",
+    title: "Stepwave — Browser Music Studio",
+    tagline: "Step Sequencer and Synth With Live Waveforms",
+    description:
+      "A small music studio in the browser. Seven instruments, all calculated and none recorded, play on strings that swing the way they sound. Built in Rust, with a sound engine that runs on its own thread.",
+    longDescription: `Stepwave is a step sequencer and a synthesizer in one. Every track is a string with its notes threaded on it, and while the song plays, the string swings the way it sounds. Notes can be added, removed and shaped without stopping the music.
+
+All seven instruments are calculated, not recorded. One of them is a saron, a metallophone from the Indonesian gamelan. Two of the six scales, slendro and pelog, come from the gamelan as well.
+
+Four patterns can be chained into a song. The whole song fits into a link, and it can also be saved as a WAV file.`,
+    image: "/images/stepwave/thumbnail_stepwave.webp",
+    images: [
+      "/images/stepwave/ss1.webp",
+      "/images/stepwave/ss2.webp",
+      "/images/stepwave/ss3.webp",
+      "/images/stepwave/ss4.webp",
+    ],
+    tech: ["Rust", "egui", "WebAssembly", "Web Audio API"],
+    category: "web",
+    github: "https://github.com/yudiyahrian/stepwave",
+    demo: "/demos/stepwave",
+    featured: false,
+    status: "completed",
+    year: 2026,
+    achievements: [
+      "The beat is still exact after 200 bars, whatever the tempo",
+      "The same sound in the browser and on a computer, sample by sample",
+      "Songs can be shared as a link or saved as a WAV file",
+    ],
+    challenges:
+      "Sound has to be ready every 3 milliseconds. If it is late only once, the speakers crackle, and a page is often busy with drawing.",
+    solution:
+      "The sound engine is a WebAssembly file of its own, only 90 kB, that runs on the browser's audio thread. It never waits for the page, and it asks for no memory while it plays.",
+  },
+  {
+    id: "17",
+    slug: "grainbox",
+    title: "Grainbox — Physics Sandbox",
+    tagline: "Pour Sand, Water, Fire and Lava",
+    description:
+      "A box full of grains that fall, flow, burn and blow up. Twelve materials react with each other, and tens of thousands of grains can move at once. Built in Rust, and it runs in the browser.",
+    longDescription: `Grainbox is a box to play in. Pick a jar and pour: 12 materials fall, flow, burn and react with each other. Lava turns to stone in water, acid eats almost anything, seeds grow when they get wet, and gunpowder should be kept away from fire.
+
+Nobody programmed the dunes, the puddles or the burning trees. The box is a grid, and in every step each grain looks at its neighbors and follows a few simple rules. Everything else comes from that.
+
+There are five scenes to start from, among them a volcano, an hourglass and a garden. The box can be turned and flipped, and one button shows which parts of it are being calculated right now.`,
+    image: "/images/grainbox/thumbnail_grainbox.webp",
+    images: [
+      "/images/grainbox/ss1.webp",
+      "/images/grainbox/ss2.webp",
+      "/images/grainbox/ss3.webp",
+      "/images/grainbox/ss4.webp",
+    ],
+    tech: ["Rust", "egui", "WebAssembly"],
+    category: "web",
+    github: "https://github.com/yudiyahrian/grainbox",
+    demo: "/demos/grainbox",
+    featured: false,
+    status: "completed",
+    year: 2026,
+    achievements: [
+      "60,000 drops of running water take about 2 ms per step on one 2.1 GHz core",
+      "A box that has come to rest needs almost no work",
+      "Skipping work never changes the result, compared grain by grain in the tests",
+    ],
+    challenges:
+      "Every grain has to look at its neighbors in every step. With tens of thousands of grains, most of that work is wasted, because many of them lie still.",
+    solution:
+      "Cut the grid into squares of 16 × 16 and let a square sleep while nothing moves in it. Chance comes from the step and the place instead of a running generator, so a sleeping square never changes what happens elsewhere.",
+  },
+  {
+    id: "18",
+    slug: "maze-race",
+    title: "Maze Race — Algorithm Visualizer",
+    tagline: "A*, Dijkstra and BFS, Side by Side",
+    description:
+      "Draw a maze and watch three search algorithms race through it. Every runner may check one tile per round, so the race is fair, and the result says what happened and why. Built in Rust, and it runs in the browser.",
+    longDescription: `Maze Race shows how three famous search algorithms think. A*, Dijkstra and BFS run through the same maze side by side, and every runner may check one tile per round. Whoever wins had to look at the fewest tiles.
+
+Walls, mud and water can be drawn with a mouse or a finger, and they change the race, because mud and water cost more to cross. After the race, all three routes are solved again for every tile that changes.
+
+BFS finds the fewest steps, even straight through deep water. Dijkstra finds the cheapest route, but searches in all directions. A* finds a route that is just as cheap and often looks at far fewer tiles.`,
+    image: "/images/maze-race/thumbnail_maze-race.webp",
+    images: [
+      "/images/maze-race/ss1.webp",
+      "/images/maze-race/ss2.webp",
+      "/images/maze-race/ss3.webp",
+      "/images/maze-race/ss4.webp",
+    ],
+    tech: ["Rust", "egui", "WebAssembly"],
+    category: "web",
+    github: "https://github.com/yudiyahrian/maze-race",
+    demo: "/demos/maze-race",
+    featured: false,
+    status: "completed",
+    year: 2026,
+    achievements: [
+      "1,500 random mazes checked against a second, simple solver",
+      "Every generated maze can be solved",
+      "All three routes follow while you draw",
+    ],
+    challenges:
+      "Three algorithms in three separate pieces of code are hard to compare. A difference could come from the code and not from the idea behind it.",
+    solution:
+      "Wrote one search with two rules: what a step costs, and how far it still is. BFS, Dijkstra and A* only differ in those two rules, so every difference on the screen comes from the algorithm.",
+  },
+  {
     id: "1",
     slug: "quilla",
     title: "Quilla — HR Management Platform",
@@ -91,7 +321,7 @@ The entire UI was first designed in Figma, then built with Next.js and Tailwind 
 
 The dashboard gives managers a bird's-eye view of all active audit projects, their statuses, and team assignments. Auditors get their own task queue showing what needs supervision, what needs guidance, and what they are personally responsible for auditing.
 
-The project was built with Flutter for the frontend and a Firebase for the backend. Role-based access control differentiates between Manager in Charge, Leader, and Team Member views, ensuring each user only sees what is relevant to their role.`,
+The project was built with Flutter for the frontend and Firebase for the backend. Role-based access control differentiates between Manager in Charge, Leader, and Team Member views, ensuring each user only sees what is relevant to their role.`,
     image: "/images/audify/thumbnail_audify.webp",
     images: [
       "/images/audify/proses.webp",
@@ -113,7 +343,7 @@ The project was built with Flutter for the frontend and a Firebase for the backe
     challenges:
       "Designing role-based access control complex enough to represent real audit hierarchies without making the UI confusing for end users.",
     solution:
-      "Built a three-tier RBAC system in Laravel using policies and gates, with the frontend conditionally rendering views based on the authenticated user's role returned from the API.",
+      "Built a three-tier role system, so the app shows each user only the views that match their role: Manager in Charge, Leader, or Team Member.",
   },
   {
     id: "4",
@@ -392,7 +622,7 @@ The entire application is built on Laravel, using Blade templates for server-ren
       "A browser-based 2D fighting game built purely with JavaScript, HTML Canvas, and CSS — showcasing advanced JS capabilities far beyond typical website use.",
     longDescription: `Web Fighting Game is a personal creative project built to demonstrate that JavaScript is a serious game development tool, not just a scripting language for websites.
 
-The game runs entirely in the browser using the HTML5 Canvas API for rendering, with a custom game loop handling 60fps updates. Two characters face off in a side-scrolling arena with attack animations, health bars, collision detection, and a timer countdown.
+The game runs entirely in the browser using the HTML5 Canvas API for rendering, with a custom game loop handling 60fps updates. Two characters face off in an arena with attack animations, health bars, collision detection, and a timer countdown.
 
 The project covers concepts including sprite sheet animation, frame-by-frame rendering, keyboard event handling for simultaneous key presses, hitbox collision detection, and a simple finite state machine for character states (idle, running, jumping, attacking, dead).
 
@@ -424,7 +654,7 @@ This project was built as both a learning exercise and a portfolio piece to demo
     challenges:
       "Achieving smooth 60fps animation with sprite sheets while handling simultaneous keyboard inputs for two players without key conflicts.",
     solution:
-      "Built a keystate map that tracks all currently pressed keys rather than relying on keydown/keyup events, and used requestAnimationFrame with a delta-time calculation for frame-rate-independent movement.",
+      "Kept a map of the keys that are held down, updated on keydown and keyup, and read it in every frame of the game loop, so both players can move at the same time without cancelling each other's keys.",
   },
   {
     id: "12",

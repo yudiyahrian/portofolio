@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 
 const SHEETS = {
-  plushies: { width: 20, height: 20, count: 12 },
+  plushies: { width: 20, height: 20, count: 18 },
   snacks: { width: 16, height: 20, count: 12 },
   coin: { width: 12, height: 12, count: 1 },
 };

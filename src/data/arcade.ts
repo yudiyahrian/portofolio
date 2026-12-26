@@ -67,6 +67,12 @@ const PLUSHIES = [
   "counseling-web-app",
   "web-fighting-game",
   "light-code-digital-website",
+  "spart",
+  "mergeboard",
+  "shader-loom",
+  "stepwave",
+  "grainbox",
+  "maze-race",
 ];
 
 /** Same order as the drawings in public/images/arcade/snacks.png. Names match src/data/skills.ts */

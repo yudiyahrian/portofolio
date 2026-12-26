@@ -15,7 +15,7 @@ export default function FeaturedProjects() {
       <ScrollReveal>
         <SectionHeader
           title="FEATURED PROJECTS"
-          subtitle="A selection of production applications I've built and shipped."
+          subtitle="A selection of applications I've built."
           accent="// PROJECTS"
         />
       </ScrollReveal>
@@ -38,11 +38,11 @@ export default function FeaturedProjects() {
                   className="absolute top-2 right-2 px-2 py-1 border-2"
                   style={{
                     borderColor: categoryColors[project.category],
-                    backgroundColor: `${categoryColors[project.category]}20`,
+                    backgroundColor: "#0F172A",
                   }}
                 >
                   <span
-                    className="font-pixel text-[7px]"
+                    className="font-pixel text-[10px]"
                     style={{ color: categoryColors[project.category] }}
                   >
                     {categoryLabels[project.category]}
@@ -84,7 +84,7 @@ export default function FeaturedProjects() {
                 <div className="flex items-center gap-3 pt-3 border-t border-dark-200 dark:border-dark-700">
                   <Link
                     href={`/projects/${project.slug}`}
-                    className="font-pixel text-[9px] text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1"
+                    className="font-pixel text-[10px] text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1"
                   >
                     CASE STUDY
                     <ArrowRight size={9} />
@@ -105,10 +105,11 @@ export default function FeaturedProjects() {
                       href={project.demo}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-slate-400 hover:text-pixel-green transition-colors"
+                      className="font-pixel text-[10px] text-green-700 dark:text-green-400 hover:underline flex items-center gap-1"
                       aria-label={`${project.title} live demo`}
                     >
-                      <ExternalLink size={15} />
+                      LIVE DEMO
+                      <ExternalLink size={11} aria-hidden="true" />
                     </a>
                   )}
                 </div>

@@ -1,4 +1,6 @@
 @import 'tailwindcss';
+/* Finished apps that bring their own styles */
+@source not '../../public/demos';
 
 @custom-variant dark (&:is(.dark *));
 /* A phone that is held sideways */
@@ -271,7 +273,7 @@
   /* Achievement badge */
   @apply inline-flex items-center gap-2 px-3 py-2 rounded-none border-2;
   font-family: var(--font-pixel);
-  font-size: 8px;
+  font-size: 10px;
   image-rendering: pixelated;
 }
 

@@ -13,6 +13,7 @@ import ScrollReveal from "@/components/ui/ScrollReveal";
 
 const categories = [
   { id: "all", label: "ALL" },
+  { id: "demo", label: "LIVE DEMO" },
   { id: "fullstack", label: "FULLSTACK" },
   { id: "ai", label: "AI/ML" },
   { id: "mobile", label: "MOBILE" },
@@ -22,14 +23,24 @@ const categories = [
 
 type ProjectSummary = Pick<Project, "id" | "slug" | "title" | "description" | "tech" | "category" | "image" | "status" | "year" | "achievements" | "github" | "demo">;
 
+function isIn(project: ProjectSummary, filter: string) {
+  if (filter === "all") return true;
+  if (filter === "demo") return Boolean(project.demo);
+  return project.category === filter;
+}
+
 export default function ProjectList({ projects }: { projects: ProjectSummary[] }) {
   const [activeCategory, setActiveCategory] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
 
+  // A filter without projects would only show an empty page
+  const usedCategories = categories.filter((cat) =>
+    projects.some((p) => isIn(p, cat.id))
+  );
+
   const filtered = useMemo(() => {
     return projects.filter((p) => {
-      const matchesCategory =
-        activeCategory === "all" || p.category === activeCategory;
+      const matchesCategory = isIn(p, activeCategory);
       const matchesSearch =
         !searchQuery ||
         p.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -46,7 +57,7 @@ export default function ProjectList({ projects }: { projects: ProjectSummary[] }
           <SectionHeader
             as="h1"
             title="ALL PROJECTS"
-            subtitle="Production applications and open-source projects I've built."
+            subtitle="Applications I've built, for work and on my own. Some of them you can try right here."
             accent="// PROJECT_VAULT"
           />
         </ScrollReveal>
@@ -72,11 +83,11 @@ export default function ProjectList({ projects }: { projects: ProjectSummary[] }
 
           {/* Category filter */}
           <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by category">
-            {categories.map((cat) => (
+            {usedCategories.map((cat) => (
               <button
                 key={cat.id}
                 onClick={() => setActiveCategory(cat.id)}
-                className={`font-pixel text-[8px] px-3 py-2 border-2 transition-all duration-100 ${
+                className={`font-pixel text-[10px] px-3 py-2 border-2 transition-all duration-100 ${
                   activeCategory === cat.id
                     ? "bg-pixel-blue border-blue-700 text-white"
                     : "border-dark-300 dark:border-dark-600 text-slate-500 hover:border-pixel-blue hover:text-pixel-blue"
@@ -92,7 +103,7 @@ export default function ProjectList({ projects }: { projects: ProjectSummary[] }
         {/* Results count */}
         <div className="mb-6 flex items-center gap-2">
           <Filter size={12} className="text-slate-400" />
-          <span className="font-pixel text-[9px] text-slate-400">
+          <span className="font-pixel text-[10px] text-slate-400">
             {filtered.length} PROJECT{filtered.length !== 1 ? "S" : ""} FOUND
           </span>
         </div>
@@ -128,11 +139,11 @@ export default function ProjectList({ projects }: { projects: ProjectSummary[] }
                       className="absolute top-2 right-2 px-2 py-1 border-2"
                       style={{
                         borderColor: categoryColors[project.category],
-                        backgroundColor: `${categoryColors[project.category]}20`,
+                        backgroundColor: "#0F172A",
                       }}
                     >
                       <span
-                        className="font-pixel text-[7px]"
+                        className="font-pixel text-[10px]"
                         style={{ color: categoryColors[project.category] }}
                       >
                         {categoryLabels[project.category]}
@@ -141,7 +152,7 @@ export default function ProjectList({ projects }: { projects: ProjectSummary[] }
                     {/* Status */}
                     {project.status === "in-progress" && (
                       <div className="absolute top-2 left-2 bg-pixel-yellow/90 border border-yellow-600 px-2 py-0.5">
-                        <span className="font-pixel text-[7px] text-dark-900">WIP</span>
+                        <span className="font-pixel text-[10px] text-dark-900">WIP</span>
                       </div>
                     )}
                   </div>
@@ -149,7 +160,7 @@ export default function ProjectList({ projects }: { projects: ProjectSummary[] }
                   {/* Content */}
                   <div className="flex-1 flex flex-col">
                     <div className="mb-1 flex items-center justify-between">
-                      <span className="font-pixel text-[8px] text-slate-400">{project.year}</span>
+                      <span className="font-pixel text-[10px] text-slate-400">{project.year}</span>
                     </div>
                     <h2 className="font-pixel text-sm text-dark-900 dark:text-white mb-2 leading-relaxed group-hover:text-pixel-blue transition-colors">
                       {project.title}
@@ -191,7 +202,7 @@ export default function ProjectList({ projects }: { projects: ProjectSummary[] }
                     <div className="flex items-center gap-3 pt-3 border-t border-dark-200 dark:border-dark-700">
                       <Link
                         href={`/projects/${project.slug}`}
-                        className="font-pixel text-[9px] text-pixel-blue hover:underline flex items-center gap-1"
+                        className="font-pixel text-[10px] text-pixel-blue hover:underline flex items-center gap-1"
                       >
                         DETAILS
                         <ArrowRight size={9} />
@@ -213,10 +224,11 @@ export default function ProjectList({ projects }: { projects: ProjectSummary[] }
                             href={project.demo}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-slate-400 hover:text-pixel-green transition-colors"
+                            className="font-pixel text-[10px] text-green-700 dark:text-green-400 hover:underline flex items-center gap-1"
                             aria-label={`${project.title} live demo`}
                           >
-                            <ExternalLink size={15} />
+                            LIVE DEMO
+                            <ExternalLink size={11} aria-hidden="true" />
                           </a>
                         )}
                       </div>
@@ -236,7 +248,7 @@ export default function ProjectList({ projects }: { projects: ProjectSummary[] }
               <p className="text-slate-500 text-sm">Try adjusting your search or filter.</p>
               <button
                 onClick={() => { setSearchQuery(""); setActiveCategory("all"); }}
-                className="mt-4 pixel-btn-secondary text-[9px]"
+                className="mt-4 pixel-btn-secondary text-[10px]"
               >
                 RESET FILTERS
               </button>
