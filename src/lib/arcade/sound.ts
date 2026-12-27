@@ -82,6 +82,9 @@ export function playSound(sound: Sound, { pitch = 1, after = 0 }: SoundOptions =
   awake.then((ok) => ok && performance.now() - asked < TOO_LATE && play());
 }
 
+/** A pitch close to this one. Sounds that come again and again are easier on the ears when no two are the same. */
+export const about = (pitch: number) => pitch * (0.94 + Math.random() * 0.12);
+
 /** Coins that drop one after the other */
 export function playCoins(amount: number, after = 0) {
   for (let i = 0; i < amount; i++) playSound("coin", { after: after + i * 0.13 });

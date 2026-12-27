@@ -1,4 +1,4 @@
-import { getProjectBySlug, projects } from "@/data/projects";
+import { getProjectBySlug, projectPage, projects } from "@/data/projects";
 import { skillCategories, skills } from "@/data/skills";
 
 export interface ArcadeGame {
@@ -17,15 +17,33 @@ export const arcadeGames: ArcadeGame[] = [
     price: "Free",
   },
   {
+    slug: "brick-breaker",
+    title: "Brick Breaker",
+    description: "Break walls of skills and free the projects behind them. Each one pays a coin.",
+    price: "Free",
+  },
+  {
     slug: "tic-tac-toe",
     title: "Ultimate Tic-Tac-Toe",
     description: "Nine boards inside one big board. Beat the computer to earn coins.",
     price: "Free",
   },
   {
+    slug: "code-typer",
+    title: "Code Typer",
+    description: "Type real lines from my projects. The faster you are, the more coins.",
+    price: "Free",
+  },
+  {
     slug: "bug-squash",
     title: "Bug Squash",
     description: "Tap the bugs, but leave the good code alone. 10 bugs pay a coin.",
+    price: "Free",
+  },
+  {
+    slug: "plushie-memory",
+    title: "Plushie Memory",
+    description: "Open two capsules and find the pairs. The fewer tries, the more coins.",
     price: "Free",
   },
   {
@@ -86,6 +104,7 @@ const PLUSHIES = [
   "grainbox",
   "maze-race",
   "dimeboard",
+  "arcade",
 ];
 
 /** Same order as the drawings in public/images/arcade/snacks.png. Names match src/data/skills.ts */
@@ -115,7 +134,7 @@ export const plushies: Plush[] = PLUSHIES.flatMap((slug, sprite) => {
     name: shortName(project.title),
     sprite,
     tagline: project.tagline,
-    href: `/projects/${slug}`,
+    href: projectPage(slug),
   }];
 });
 
@@ -129,6 +148,6 @@ export const snacks: Snack[] = SNACKS.map((name, sprite) => {
     category: skillCategories.find((c) => c.id === skill?.category)?.label ?? "Skill",
     usedIn: projects
       .filter((p) => p.tech.some((tech) => tech === name || tech.startsWith(`${name} `)))
-      .map((p) => ({ name: shortName(p.title), href: `/projects/${p.slug}` })),
+      .map((p) => ({ name: shortName(p.title), href: projectPage(p.slug) })),
   };
 });

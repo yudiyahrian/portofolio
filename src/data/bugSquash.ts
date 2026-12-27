@@ -1,5 +1,5 @@
 import { shortName } from "@/data/arcade";
-import { getProjectBySlug } from "@/data/projects";
+import { getProjectBySlug, projectPage } from "@/data/projects";
 
 export interface CodePiece {
   file: string;
@@ -7,8 +7,15 @@ export interface CodePiece {
   project: { name: string; href: string };
 }
 
+/** Adds the name and the page of the project that the code is from. */
+export const withProject = (pieces: { project: string; file: string; lines: string[] }[]): CodePiece[] =>
+  pieces.flatMap(({ project: slug, ...piece }) => {
+    const project = getProjectBySlug(slug);
+    return project ? [{ ...piece, project: { name: shortName(project.title), href: projectPage(slug) } }] : [];
+  });
+
 /** Nine lines of real code each, for the bugs to walk over. */
-const PIECES = [
+export const codePieces = withProject([
   {
     project: "maze-race",
     file: "search.rs",
@@ -69,9 +76,4 @@ const PIECES = [
       "  await moveStock(",
     ],
   },
-];
-
-export const codePieces: CodePiece[] = PIECES.flatMap(({ project: slug, ...piece }) => {
-  const project = getProjectBySlug(slug);
-  return project ? [{ ...piece, project: { name: shortName(project.title), href: `/projects/${slug}` } }] : [];
-});
+]);

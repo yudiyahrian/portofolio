@@ -1,0 +1,315 @@
+/* The machines of the arcade and the hall they stand in */
+
+/* A phone that is held sideways */
+@custom-variant sideways (@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse));
+
+.arcade-carpet {
+  background-image: url('/images/arcade/carpet.png');
+  background-size: 128px;
+  image-rendering: pixelated;
+  border-top: 4px solid #0b1026;
+}
+
+.arcade-bulbs {
+  height: 4px;
+  margin: 3px 6px;
+  background-image: repeating-linear-gradient(90deg, #facc15 0 4px, transparent 4px 12px, #fff7cc 12px 16px, transparent 16px 24px);
+}
+
+.arcade-shadow { filter: brightness(0); opacity: 0.2; }
+.dark .arcade-shadow { filter: brightness(0) invert(1); opacity: 0.14; }
+
+/* The site's blue focus ring disappears against the machines: use one that shows on any color */
+.arcade-focus :focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 0;
+  box-shadow: 0 0 0 6px #1a1c2c;
+  z-index: 10;
+}
+
+/* Opening time: the sign flickers on, then the machines light up one by one */
+@keyframes neonOn {
+  0%, 20%, 40%, 60% { opacity: 0.2; }
+  10%, 30%, 50%, 70%, 100% { opacity: 1; }
+}
+@keyframes machineOn {
+  0%, 35% { filter: brightness(0.25); }
+  50% { filter: brightness(1); }
+  70% { filter: brightness(0.5); }
+  100% { filter: brightness(1); }
+}
+.arcade-sign {
+  color: #ff9ecb;
+  text-shadow: 0 0 4px #ec4899, 0 0 16px #ec4899, 0 0 40px #ec4899;
+  animation: neonOn 0.9s steps(1) both;
+}
+.arcade-machine { animation: machineOn 0.6s steps(1) both; }
+/* For people who asked for less motion, everything is lit from the start */
+@media (prefers-reduced-motion: reduce) {
+  .arcade-sign, .arcade-machine { animation: none; }
+}
+
+/* Samurai Duel: words on top of the fight */
+.duel-text { text-shadow: 2px 2px 0 #1a1c2c, -1px 0 0 #1a1c2c, 0 -1px 0 #1a1c2c; }
+/* Everything on the screen of the game grows with that screen */
+.duel-hud { font-size: clamp(10px, 2.5cqw, 16px); }
+.duel-banner { font-size: clamp(28px, 7cqw, 45px); animation: bannerIn 0.2s steps(3) both; }
+@keyframes bannerIn { from { transform: scale(2); opacity: 0; } }
+
+/* Bug Squash. In bugs.png, every kind of bug has two steps and a splat. */
+.squash-machine { --line: clamp(28px, calc((100dvh - 352px) / 9), 40px); }
+@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+  .squash-machine { --line: clamp(24px, calc((100dvh - 150px) / 9), 32px); }
+}
+.bug {
+  --px: 2px;
+  position: absolute;
+  top: 50%;
+  width: calc(18 * var(--px));
+  height: calc(14 * var(--px));
+  margin: calc(-7 * var(--px)) 0 0 calc(-9 * var(--px));
+  background: url('/images/arcade/bugs.png') calc(-54 * var(--kind) * var(--px)) 0 / calc(162 * var(--px)) 100% no-repeat;
+  image-rendering: pixelated;
+}
+@media (min-width: 640px) and (min-height: 640px) {
+  .bug { --px: 3px; }
+}
+.bug-alive { pointer-events: auto; animation: bugSteps 0.25s steps(2) infinite; }
+.bug-alive::after { content: ''; position: absolute; inset: -9px -12px; } /* fingers are bigger than bugs */
+.bug-splat { background-position-x: calc((-54 * var(--kind) - 36) * var(--px)); }
+@keyframes bugSteps { to { background-position-x: calc((-54 * var(--kind) - 36) * var(--px)); } }
+.squash-broken {
+  text-decoration: underline wavy #ff6b6b 2px;
+  text-underline-offset: 4px;
+  animation: lineShake 0.2s steps(4);
+}
+@keyframes lineShake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+/* One block for every second */
+.squash-time {
+  --block: #4ade80;
+  background-image: repeating-linear-gradient(90deg, var(--block) 0 calc(100% / 30 - 2px), transparent 0 calc(100% / 30));
+}
+.squash-hurry { --block: #f87171; }
+
+/* Project Quiz */
+.quiz-screen {
+  background: #1b2559 conic-gradient(from 270deg at 3px 3px, #31407f 90deg, transparent 0) 12px 12px / 24px 24px;
+}
+/* A box with pixel corners, and steps that point at the one who speaks */
+.quiz-bubble {
+  position: relative;
+  margin: 4px;
+  padding: 6px 10px;
+  color: #1a1c2c;
+  background: #ffffff;
+  box-shadow: 0 -4px #ffffff, 0 4px #ffffff, -4px 0 #ffffff, 4px 0 #ffffff;
+}
+.quiz-bubble::before {
+  content: '';
+  position: absolute;
+  bottom: 16px;
+  left: -16px;
+  width: 12px;
+  height: 12px;
+  background: #ffffff;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%, 0 67%, 33% 67%, 33% 33%, 67% 33%, 67% 0);
+}
+.quiz-bubble-down::before { left: 50%; bottom: -16px; clip-path: polygon(0 0, 100% 0, 67% 0, 67% 33%, 33% 33%, 33% 67%, 0 67%); }
+/* The same buttons as in the picture of the machine */
+.quiz-key {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 30px;
+  padding-bottom: 4px;
+  color: #1a1c2c;
+  box-shadow: inset 0 3px rgba(255, 255, 255, 0.45), inset 0 -5px rgba(0, 0, 0, 0.3);
+}
+.group:enabled:hover .quiz-key, .group:enabled:active .quiz-key {
+  padding-bottom: 0;
+  box-shadow: inset 0 3px rgba(255, 255, 255, 0.45), inset 0 -2px rgba(0, 0, 0, 0.3);
+}
+
+/* The coins that wait in a machine, and the time until the next one falls */
+.coin-ready { transition: transform 0.4s steps(6), opacity 0.4s steps(6); }
+.coin-fallen { transform: translateY(150%); opacity: 0; }
+.coin-time {
+  --bar: #facc15;
+  background-image: repeating-linear-gradient(90deg, var(--bar) 0 calc(100% / var(--blocks) - 2px), transparent 0 calc(100% / var(--blocks)));
+}
+.coin-time-short { --bar: #fb923c; }
+
+/* Plushie Memory. A capsule opens in the middle. */
+.capsule-size { --px: 3px; width: 100%; aspect-ratio: 1; }
+.capsule-board {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  padding: 4px;
+  background: #2b1038;
+}
+@media (min-width: 400px) and (max-width: 639px), (min-width: 640px) and (min-height: 690px) { .capsule-size { --px: 4px; } }
+@media (min-width: 640px) and (min-height: 790px) {
+  .capsule-size { --px: 5px; }
+  .capsule-board { gap: 6px; padding: 6px; }
+}
+@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+  .capsule-size { --px: 3px; height: calc(100dvh - 96px); aspect-ratio: auto; }
+  .capsule-board { width: calc(100dvh - 96px); }
+}
+@media (orientation: landscape) and (max-height: 355px) and (pointer: coarse) { .capsule-size { --px: 2px; } }
+.capsule {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #3f1a50;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.capsule > span, .capsule-plush {
+  width: calc(20 * var(--px));
+  height: calc(20 * var(--px));
+  image-rendering: pixelated;
+}
+.capsule > span {
+  grid-area: 1 / 1;
+  transition: transform 0.18s steps(4), opacity 0.18s steps(4);
+}
+.capsule-top, .capsule-bottom { background: url('/images/arcade/capsule.png') 0 0 / 100% 100%; }
+.capsule-top { clip-path: inset(0 0 50% 0); }
+.capsule-bottom { clip-path: inset(50% 0 0 0); }
+.capsule-plush {
+  background: url('/images/arcade/plushies.png') calc(-20 * var(--sprite) * var(--px)) 0 / auto 100% no-repeat;
+}
+.capsule .capsule-plush { transform: scale(0); }
+.capsule:hover .capsule-top { transform: translateY(calc(-1 * var(--px))); }
+.capsule-open { background: #53205f; }
+.capsule-open .capsule-plush { transform: none; }
+.capsule-open .capsule-top, .capsule-open:hover .capsule-top { transform: translateY(-50%); opacity: 0; }
+.capsule-open .capsule-bottom { transform: translateY(50%); opacity: 0; }
+.capsule-found { background: #86306f; cursor: default; }
+.capsule-found .capsule-plush { animation: plushHop 0.45s steps(8) 0.15s; }
+@keyframes plushHop {
+  35% { translate: 0 calc(-3 * var(--px)); }
+  70% { translate: 0 0; }
+  85% { translate: 0 calc(-1 * var(--px)); }
+}
+
+/* Code Typer: a home computer with an amber screen */
+.typer-machine {
+  --row: clamp(20px, calc((100dvh - 456px) / 11), 28px);
+  --key: clamp(24px, calc((100dvh - 456px) / 9), 36px);
+}
+.arcade-focus .typer-machine:focus-visible { outline: none; box-shadow: none; } /* the cursor shows it */
+.typer-screen {
+  --font: clamp(10px, calc((100vw - 74px) / 23.6), 16px); /* 39 characters fit next to each other */
+  background: #140d04;
+}
+.typer-lines { height: calc(6 * var(--row) + 24px); }
+.typer-code {
+  font-size: var(--font);
+  line-height: var(--row);
+  white-space: pre;
+  color: #a07a45;
+}
+.typer-done { color: #ffc870; text-shadow: 0 0 8px rgb(255 160 40 / 0.45); }
+.typer-cursor { padding-block: 2px; background: #ffb454; color: #140d04; }
+.typer-cursor-waiting { animation: cursorBlink 1s steps(1) infinite; }
+@keyframes cursorBlink { 50% { background: #6b4a1e; color: #ffdca6; } }
+.typer-cursor-wrong { display: inline-block; padding-block: 0; background: #ff6b6b; animation: lineShake 0.2s steps(4); }
+.typer-key {
+  --cap: #4a3a28;
+  --edge: #2a1f14;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: var(--key);
+  padding-bottom: 3px;
+  background: var(--cap);
+  box-shadow: inset 0 -4px 0 var(--edge);
+  color: #f6ebcf;
+  font: 11px / 1 var(--font-mono);
+  cursor: pointer;
+  user-select: none;
+}
+.typer-key-blank { --cap: #6d5a41; --edge: #453726; cursor: default; }
+.typer-key-next { --cap: #ffb454; --edge: #c9781f; color: #140d04; font-weight: 700; }
+.typer-key-down, button.typer-key:active { padding-bottom: 0; box-shadow: none; transform: translateY(2px); }
+.typer-key-wrong { --cap: #dc2626; --edge: #7f1d1d; color: #ffffff; }
+.typer-key-asleep:not(.typer-key-wrong) { --cap: #6d5a41; --edge: #453726; color: #c9b894; }
+.typer-pieces {
+  display: grid;
+  grid-template: repeat(3, 1fr) / repeat(2, 1fr);
+  gap: 6px;
+  height: calc(5 * var(--key) + 12px);
+}
+.typer-pieces .typer-key { height: auto; font-size: 14px; touch-action: manipulation; }
+@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+  .typer-screen { --font: clamp(10px, calc((100vw - 322px) / 23.6), 16px); }
+  .typer-pieces { height: 100%; }
+  .typer-pieces .typer-key { font-size: 12px; }
+}
+
+/* Brick Breaker */
+.brick-ball {
+  width: 10px;
+  height: 10px;
+  background: #ffffff;
+  box-shadow: inset -2px -2px 0 #a5b4cf;
+  clip-path: polygon(20% 0, 80% 0, 80% 20%, 100% 20%, 100% 80%, 80% 80%, 80% 100%, 20% 100%, 20% 80%, 0 80%, 0 20%, 20% 20%);
+}
+.brick-ball-lost { opacity: 0.2; }
+.brick-rail {
+  background: linear-gradient(#0b1026, #0b1026) center / calc(100% - 24px) 6px no-repeat, #7c2d12;
+  box-shadow: inset 0 3px 0 rgba(0, 0, 0, 0.35);
+}
+.brick-knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 18.75%; /* as wide as the paddle */
+  height: 28px;
+  background: #e2e8f0;
+  border: 3px solid #1a1c2c;
+  box-shadow: inset 0 3px 0 #ffffff, inset 0 -4px 0 #94a3b8;
+  transform: translate(-50%, -50%);
+}
+
+/* Vending machine: stacked on a phone, side by side on wider screens */
+.vending-parts {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: "display slot" "glass glass" "tray bump";
+}
+@media (min-width: 640px) {
+  .vending-parts {
+    gap: 12px;
+    grid-template-columns: 1fr 170px;
+    grid-template-rows: auto auto auto auto 1fr;
+    grid-template-areas: "glass display" "glass slot" "glass keys" "glass bump" "glass ." "tray return";
+  }
+}
+
+/* The metal spiral that pushes a snack forward */
+.arcade-coil {
+  display: block;
+  height: 5px;
+  margin: 1px 12% 0;
+  background-image: repeating-linear-gradient(110deg, #e2e8f0 0 2px, #64748b 2px 4px, transparent 4px 8px);
+  background-size: 8.51px 100%;
+}
+.arcade-coil-turning { animation: coilTurn 0.3s linear infinite; }
+@keyframes coilTurn { to { background-position-x: -8.51px; } }
+
+.arcade-land { animation: landInTray 0.35s steps(7); }
+@keyframes landInTray {
+  0% { transform: translateY(-70px); }
+  55% { transform: translateY(0); }
+  75% { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}

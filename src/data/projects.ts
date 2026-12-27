@@ -89,6 +89,45 @@ The graphics chip draws the whole board at once with a small WebGL program. From
       "Sent all orders through one place, one after another, so the second person learns right away which pixels are gone. Made-up coins look like real ones, so the server keeps its own count: one person can spend 100 coins a day, and one internet connection 300.",
   },
   {
+    id: "20",
+    slug: "arcade",
+    title: "Arcade — Nine Browser Games",
+    tagline: "Win Coins, Grab Plushies, Buy Snacks",
+    description:
+      "An arcade hall for the browser with nine small games, from a samurai duel to a brick breaker. Seven of them pay coins, and the other two take them for plushies and snacks, which are my projects and skills. Built with Next.js, TypeScript and Canvas, without a game engine.",
+    longDescription: `The arcade of this website is a hall with nine machines. Seven of them pay coins: a samurai duel, Ultimate Tic-Tac-Toe, a brick breaker, a typing game, bugs to squash, a memory game and a quiz. The claw machine and the vending machine take them. What you win there is my work: every plushie is a project, and every snack is a skill.
+
+There is no game engine in it. The rules of every game are plain TypeScript that knows nothing about the screen, so the automatic tests can play whole games in a moment, without a browser. React shows the boards, cards and buttons, and three of the games draw on a canvas. The plushies in the claw machine are soft balls that push each other, roll and fall.
+
+Every game works with a keyboard and on a phone, also when the phone is held sideways. The 8-bit sounds are off until you turn them on, and visitors who don't like animations get calmer machines.
+
+You need no account. Your coins and prizes are only written down in your own browser, and Dimeboard takes the same coins.`,
+    image: "/images/arcade-hall/thumbnail_arcade.webp",
+    images: [
+      "/images/arcade-hall/ss1.webp",
+      "/images/arcade-hall/ss2.webp",
+      "/images/arcade-hall/ss3.webp",
+      "/images/arcade-hall/ss4.webp",
+    ],
+    tech: ["Next.js", "React JS", "TypeScript", "Tailwind CSS", "Canvas", "Web Audio"],
+    category: "web",
+    github: "https://github.com/yudiyahrian/arcade",
+    demo: "/arcade",
+    demoLabel: "Play now",
+    featured: false,
+    status: "completed",
+    year: 2026,
+    achievements: [
+      "Nine games that share one purse of coins, one set of sounds and two shelves of prizes",
+      "104 automatic tests play the rules of all games without a browser",
+      "No account and no download: a new visitor gets three coins and can start at once",
+    ],
+    challenges:
+      "A game that is too hard scares visitors away, and one that is too easy is boring. But I know my own games too well to feel the difference, and I can't play a thousand rounds after every change.",
+    solution:
+      "Let the computer play them. Simulated players that are as slow and inexact as a beginner or a casual player fight the samurai and break the bricks thousands of times in a few seconds. I change one number, look at how often each of them wins, and repeat that until it is right.",
+  },
+  {
     id: "14",
     slug: "mergeboard",
     title: "Mergeboard — Multiplayer Whiteboard",
@@ -733,6 +772,9 @@ The project introduced structured component architecture — reusing layout comp
 ];
 
 export const getFeaturedProjects = () => projects.filter((p) => p.featured);
+/** The page of a project */
+export const projectPage = (slug: string) => `/projects/${slug}`;
+
 export const getProjectBySlug = (slug: string) =>
   projects.find((p) => p.slug === slug);
 export const getProjectsByCategory = (category: string) =>

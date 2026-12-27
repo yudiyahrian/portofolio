@@ -45,7 +45,7 @@ export const siteConfig = {
   ],
   stats: {
     yearsExperience: 2,
-    projectsShipped: 19,
+    projectsShipped: 20,
     githubStars: 0,
     happyClients: 5,
   },

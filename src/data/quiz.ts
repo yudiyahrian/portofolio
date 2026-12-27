@@ -139,6 +139,20 @@ const QUESTIONS: (Omit<Question, "project"> & { project: string })[] = [
     why: "Invoice and stock are saved in one transaction, so it's always all or nothing.",
   },
   {
+    id: "arcade-engine",
+    project: "arcade",
+    question: "Which game engine runs the nine games in this arcade?",
+    answers: ["None", "Unity", "Godot", "Unreal Engine"],
+    why: "The rules are plain TypeScript, so the tests can play whole games without a browser.",
+  },
+  {
+    id: "arcade-coins",
+    project: "arcade",
+    question: "You leave the arcade and come back tomorrow. Where are your coins in the meantime?",
+    answers: ["In your own browser", "On a server in Jakarta", "In my piggy bank", "Under the claw machine"],
+    why: "That is why nobody needs an account here.",
+  },
+  {
     id: "dimeboard-price",
     project: "dimeboard",
     question: "How many pixels does one coin buy on Dimeboard?",

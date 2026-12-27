@@ -72,6 +72,15 @@ export class ClawGame {
 
   /** Pour the plushies in and let the pile settle before anyone sees it. */
   fill(ids: string[]) {
+    // Every now and then, one rolls over the glass into the chute. Then pour them in again.
+    for (let tries = 0; tries < 5; tries++) {
+      this.pour(ids);
+      if (this.plushies.length === ids.length && this.plushies.every((p) => p.x > CHUTE + WALL)) break;
+    }
+    this.won = [];
+  }
+
+  private pour(ids: string[]) {
     const order = [...ids];
     for (let i = order.length - 1; i > 0; i--) {
       const j = Math.floor(this.random() * (i + 1));

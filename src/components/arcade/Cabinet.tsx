@@ -6,6 +6,9 @@ const COLORS = {
   green: { body: "#16a34a", light: "#86efac", dark: "#14532d", sign: "#052e16", name: "#bef264" },
   yellow: { body: "#fbbf24", light: "#fde68a", dark: "#b45309", sign: "#b91c1c", name: "#ffffff" },
   white: { body: "#e2e8f0", light: "#ffffff", dark: "#94a3b8", sign: "#1a1c2c", name: "#ffffff" },
+  pink: { body: "#ec4899", light: "#fbcfe8", dark: "#9d174d", sign: "#4a0d3a", name: "#fbcfe8" },
+  orange: { body: "#f97316", light: "#fed7aa", dark: "#9a3412", sign: "#3b1206", name: "#fde68a" },
+  beige: { body: "#d8c59b", light: "#f6ebcf", dark: "#a08a5c", sign: "#33261a", name: "#ffb454" },
   red: { body: "#dc2626", light: "#ff8080", dark: "#7f1d1d", sign: "#fff7ed", name: "#b91c1c" },
 };
 

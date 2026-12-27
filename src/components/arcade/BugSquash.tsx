@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { CodePiece } from "@/data/bugSquash";
+import { animate } from "@/lib/arcade/animate";
 import { bringIntoView } from "@/lib/arcade/scroll";
 import { playCoins, playSound } from "@/lib/arcade/sound";
 import {
@@ -43,17 +44,6 @@ interface Screen {
 const IDLE: Screen = { playing: false, seconds: SECONDS, fixed: 0, bugs: [], splats: [], broken: [] };
 
 const count = (amount: number, thing: string) => `${amount} ${thing}${amount === 1 ? "" : "s"}`;
-
-/** Calls `step` for every picture with the seconds since the last one, as long as it returns true. Returns how to stop it. */
-function animate(step: (seconds: number) => boolean) {
-  let previous = performance.now();
-  let frame = requestAnimationFrame(function tick(now) {
-    const goesOn = step((now - previous) / 1000);
-    previous = now;
-    if (goesOn) frame = requestAnimationFrame(tick);
-  });
-  return () => cancelAnimationFrame(frame);
-}
 
 /** Bugs walk without React: this goes straight to their elements, 60 times a second. */
 function placeOf(bug: Bug) {

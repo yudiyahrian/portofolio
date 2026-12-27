@@ -7,7 +7,7 @@ Built with Next.js 16, TypeScript, Tailwind CSS, and Framer Motion.
 ## ✨ Features
 
 - 🎮 **Retro 8-bit design** — pixel borders, animations, CRT overlay, floating particles
-- 🕹️ **Arcade** — six small games at `/arcade`: a fighting game, Ultimate Tic-Tac-Toe, Bug Squash, a quiz about my projects, a claw machine and a vending machine. The 8-bit sounds are off until you turn them on
+- 🕹️ **Arcade** — nine small games at `/arcade`: a fighting game, Brick Breaker, Ultimate Tic-Tac-Toe, Code Typer, Bug Squash, Plushie Memory, a quiz about my projects, a claw machine and a vending machine. The 8-bit sounds are off until you turn them on
 - 📱 **Fully responsive** — mobile-first design, hamburger menu with slide-out nav
 - 🌙 **Dark/Light mode** — system preference detection with manual toggle
 - ⚡ **Performance** — Server Components by default, static generation, optimized images
@@ -54,6 +54,7 @@ src/
 │   ├── projects/[slug]/
 │   ├── resume/
 │   ├── skills/
+│   ├── arcade.css          # The look of the arcade
 │   ├── globals.css
 │   ├── layout.tsx
 │   ├── manifest.ts
@@ -73,7 +74,9 @@ src/
 │   ├── achievements.ts
 │   ├── arcade.ts           # Machines and prizes
 │   ├── blog.ts
+│   ├── brickBreaker.ts     # The levels, one project each
 │   ├── bugSquash.ts        # The code that the bugs walk over
+│   ├── codeTyper.ts        # The code to type
 │   ├── experience.ts
 │   ├── projects.ts
 │   ├── quiz.ts             # Questions and answers
@@ -110,6 +113,12 @@ Five projects run on this site, at `/demos/<name>`. Each one has its own reposit
 ### Dimeboard
 The board at `/dimeboard` is not in this repository. [Dimeboard](https://github.com/yudiyahrian/dimeboard) runs on Cloudflare, and this site passes its pages on. So the board is a part of the site and can take the coins that visitors win in the arcade. Its address on Cloudflare is `DIMEBOARD` in `next.config.js`. To try a change to the board together with this site, start both and set `DIMEBOARD_URL=http://localhost:8787`.
 
+### The Arcade
+The nine games also have [their own repository](https://github.com/yudiyahrian/arcade), with the tests for all of them. The files of the games are the same in both. When you change a game, copy the changed files to the other one and run `npm test` there. These are the files:
+- `src/components/arcade`, `src/lib/arcade`, `src/app/arcade.css` and the page of each game in `src/app/arcade`
+- `arcade.ts`, `brickBreaker.ts`, `bugSquash.ts`, `codeTyper.ts` and `quiz.ts` in `src/data`
+- `public/images/arcade` and `public/sounds/arcade`
+
 ### Add Blog Posts
 Edit `src/data/blog.ts` to add blog posts. Posts support markdown-like syntax with code blocks.
 
@@ -122,7 +131,10 @@ Edit `src/data/skills.ts` to update your technical skills and proficiency levels
 ### Change the Quiz
 The questions of the Project Quiz are in `src/data/quiz.ts`. The first answer of each one is the right one, and the game mixes them. Every answer has to stand on the page of its project, because visitors look it up there. When you change a question, keep its `id`: it decides who already got a coin for it.
 
-The code that the bugs of Bug Squash walk over is in `src/data/bugSquash.ts`, nine lines for each piece.
+### Change the Other Games
+- **Bug Squash**: the code that the bugs walk over is in `src/data/bugSquash.ts`, nine lines for each piece.
+- **Code Typer**: the code to type is in `src/data/codeTyper.ts`, up to six lines for each piece and 39 characters for each line.
+- **Brick Breaker**: the levels are in `src/data/brickBreaker.ts`. The bricks carry the names in `tech` of the project.
 
 ### Change Arcade Sounds
 The sounds are small mp3 files in `public/sounds/arcade`. To change one, replace the file and keep its name. For the volume of all of them, change `VOLUME` in `src/lib/arcade/sound.ts`.

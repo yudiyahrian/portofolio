@@ -3,6 +3,7 @@ import Link from "next/link";
 import ArcadeRoom from "@/components/arcade/ArcadeRoom";
 import HowToPlay from "@/components/arcade/HowToPlay";
 import SamuraiDuel from "@/components/arcade/SamuraiDuel";
+import { projectPage } from "@/data/projects";
 
 export const metadata: Metadata = {
   title: "Samurai Duel",
@@ -30,7 +31,7 @@ export default function SamuraiDuelPage() {
         >
           <p className="mt-6 text-sm text-slate-600 dark:text-slate-400 max-w-prose">
             This is my{" "}
-            <Link href="/projects/web-fighting-game" className="underline hover:text-pixel-blue">
+            <Link href={projectPage("web-fighting-game")} className="underline hover:text-pixel-blue">
               Web Fighting Game
             </Link>
             , rebuilt for the arcade with a computer opponent and touch controls.{" "}
